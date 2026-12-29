@@ -7,36 +7,63 @@ var MenuScene = new Phaser.Class({
 
     preload: function () {
         this.load.image('anhnen', 'assets/anhnen.png');
-
     },
 
     create: function () {
-        console.log('Đã vào MenuScene');
-        var backgroundImage = this.add.tileSprite(0, 0, 1920, 1080, 'anhnen');
-        backgroundImage.setOrigin(0, 0);
-        
+        this.bg = this.add.tileSprite(0, 0, 1920, 1080, 'anhnen').setOrigin(0, 0);
 
-        var titleText = this.add.text(this.game.config.width / 2, 200, 'Khám phá đại dương', {
-            fontSize: '110px',
-            fill: '#ff0',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif'
+        // 3D Ocean Atmosphere (volumetric god-rays + 3-depth parallax bubbles)
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 40 });
+
+        // 3D Extruded Title with gentle floating bob
+        var titleShadow = this.add.text(this.game.config.width / 2, 186, 'Khám Phá Đại Dương', {
+            fontSize: '112px',
+            fill: '#031d3d',
+            stroke: '#021226',
+            strokeThickness: 18,
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
+            fontStyle: 'bold'
+        }).setOrigin(0.5).setDepth(2).setAlpha(0.8);
+
+        var titleText = this.add.text(this.game.config.width / 2, 174, 'Khám Phá Đại Dương', {
+            fontSize: '112px',
+            fill: '#ffe066',
+            stroke: '#004e89',
+            strokeThickness: 14,
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
+            fontStyle: 'bold'
+        }).setOrigin(0.5).setDepth(2);
+
+        this.tweens.add({
+            targets: [titleText, titleShadow],
+            y: '+=10',
+            duration: 1800,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
         });
 
-        titleText.setOrigin(0.5);
+        // 3D Glossy Menu Buttons
+        var startButton = VisualFX.create3DButton(this, this.game.config.width / 2, 395, 560, 102, 'Bắt đầu', {
+            fontSize: '56px',
+            baseColor: 0x0d6efd,
+            hoverColor: 0x228be6,
+            borderColor: 0xffe066
+        });
 
-        // Nút menu
-        var startButton = this.createMenuButton("Bắt đầu", this.game.config.width / 2, 400);
-        startButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
-        
-        var optionsButton = this.createMenuButton("Cấp độ", this.game.config.width / 2, 550);
-        optionsButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
-        
-        var quetionsButton = this.createMenuButton("Ngân hàng câu hỏi", this.game.config.width / 2, 700);
-        quetionsButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
-        
-        var guideButton = this.createMenuButton("Hướng dẫn", this.game.config.width / 2, 850);
-        guideButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+        var optionsButton = VisualFX.create3DButton(this, this.game.config.width / 2, 535, 560, 96, 'Cấp độ', {
+            fontSize: '52px'
+        });
 
+        var quetionsButton = VisualFX.create3DButton(this, this.game.config.width / 2, 670, 560, 96, 'Ngân hàng câu hỏi', {
+            fontSize: '50px'
+        });
+
+        var guideButton = VisualFX.create3DButton(this, this.game.config.width / 2, 805, 560, 96, 'Hướng dẫn', {
+            fontSize: '52px'
+        });
+
+        // Teacher Login / Logout pill at top-right
         var authButton = this.add.text(this.game.config.width - 50, 55, '', {
             fontSize: '34px',
             fill: '#ffe066',
@@ -44,7 +71,7 @@ var MenuScene = new Phaser.Class({
             fontStyle: 'bold',
             backgroundColor: '#003366',
             padding: { x: 22, y: 12 }
-        }).setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
+        }).setOrigin(1, 0.5).setDepth(3).setInteractive({ useHandCursor: true });
 
         var refreshStatus = function () {
             if (!authButton || !authButton.active) return;
@@ -73,61 +100,29 @@ var MenuScene = new Phaser.Class({
             }
         }, this);
 
-        // Thêm sự kiện click cho mỗi nút
-        startButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
+        startButton.on('pointerup', function () {
             this.scene.start('HuongDanLevel1');
         }, this);
-        optionsButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
+        optionsButton.on('pointerup', function () {
             this.scene.start('LeverScene');
         }, this);
-        quetionsButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
+        quetionsButton.on('pointerup', function () {
             AuthUI.requireTeacher(function () {
                 refreshStatus();
                 QuestionBankUI.open('settings', refreshStatus);
             });
         }, this);
-
-        guideButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
+        guideButton.on('pointerup', function () {
             this.scene.start('GuideScene');
         }, this);
     },
 
     update: function () {
-        this.children.list.forEach(function (child) {
-            if (child instanceof Phaser.GameObjects.TileSprite) {
-                child.tilePositionX -= 2; // Điều chỉnh tốc độ chạy của hình nền
-            }
-        }, this);
-    },
-
-    createMenuButton: function (text, x, y) {
-        var button = this.add.text(x, y, text, {
-            fontSize: '80px',
-            fill: '#fff',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif'
-        });
-        button.setOrigin(0.5);
-        return button;
-    },
-
-    createHiddenMenuButton: function (text, x, y) {
-        var button = this.add.text(x, y, text, {
-            fontSize: '80px',
-            fill: '#fff',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif'
-        });
-
-        button.setOrigin(0.5);
-        button.setVisible(false);
-
-        // Đặt chiều rộng và chiều cao của nút
-        var buttonWidth = 150;
-        var buttonHeight = 80;
-        button.setSize(buttonWidth, buttonHeight);
-
-        // Đặt khoảng cách giữa các dòng
-        var verticalSpacing = 500; // Đặt giá trị lớn hơn để có khoảng cách lớn giữa các dòng
-
-        return button;
+        if (this.bg) {
+            this.bg.tilePositionX -= 2;
+        }
+        if (this.oceanFX) {
+            this.oceanFX.update(false);
+        }
     }
 });

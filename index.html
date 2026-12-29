@@ -11,30 +11,31 @@
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-    <script src="js/authManager.js?v=8"></script>
-    <script src="js/questionManager.js?v=8"></script>
-    <script src="js/authUI.js?v=8"></script>
-    <script src="js/questionBankUI.js?v=8"></script>
+    <script src="js/visualFX.js?v=9"></script>
+    <script src="js/authManager.js?v=9"></script>
+    <script src="js/questionManager.js?v=9"></script>
+    <script src="js/authUI.js?v=9"></script>
+    <script src="js/questionBankUI.js?v=9"></script>
 
-    <script src="js/menuScene.js?v=8"></script>
-    <script src="js/loadgame.js?v=8"></script>
-    <script src="js/levelScene.js?v=8"></script>
-    <script src="js/guideScene.js?v=8"></script>
-    <script src="js/VictoryScene.js?v=8"></script>
-    <script src="js/Gameoverscene.js?v=8"></script>
-    <script src="js/Dangnhapscene.js?v=8"></script>
+    <script src="js/menuScene.js?v=9"></script>
+    <script src="js/loadgame.js?v=9"></script>
+    <script src="js/levelScene.js?v=9"></script>
+    <script src="js/guideScene.js?v=9"></script>
+    <script src="js/VictoryScene.js?v=9"></script>
+    <script src="js/Gameoverscene.js?v=9"></script>
+    <script src="js/Dangnhapscene.js?v=9"></script>
 
-    <script src="js/HuongDanLevel1.js?v=8"></script>
-    <script src="js/HuongDanLevel2.js?v=8"></script>
-    <script src="js/HuongDanLevel3.js?v=8"></script>
-    <script src="js/HuongDanLevel4.js?v=8"></script>
-    <script src="js/HuongDanLevel5.js?v=8"></script>
+    <script src="js/HuongDanLevel1.js?v=9"></script>
+    <script src="js/HuongDanLevel2.js?v=9"></script>
+    <script src="js/HuongDanLevel3.js?v=9"></script>
+    <script src="js/HuongDanLevel4.js?v=9"></script>
+    <script src="js/HuongDanLevel5.js?v=9"></script>
 
-    <script src="js/level1Scene.js?v=8"></script>
-    <script src="js/level2Scene.js?v=8"></script>
-    <script src="js/level3Scene.js?v=8"></script>
-    <script src="js/level4Scene.js?v=8"></script>
-    <script src="js/level5Scene.js?v=8"></script>
+    <script src="js/level1Scene.js?v=9"></script>
+    <script src="js/level2Scene.js?v=9"></script>
+    <script src="js/level3Scene.js?v=9"></script>
+    <script src="js/level4Scene.js?v=9"></script>
+    <script src="js/level5Scene.js?v=9"></script>
 
     <style>
         html, body {
@@ -89,6 +90,22 @@
             justify-content: center;
             padding: 20px;
             box-sizing: border-box;
+        }
+
+        @keyframes tholanPop3D {
+            0% { opacity: 0; transform: perspective(1000px) translateY(24px) rotateX(6deg) scale(0.94); }
+            100% { opacity: 1; transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1); }
+        }
+
+        .tholan-quiz-card,
+        .tholan-bank-panel,
+        .tholan-auth-card,
+        .tholan-guide-panel {
+            animation: tholanPop3D 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.72),
+                inset 0 2px 0 rgba(255, 255, 255, 0.25),
+                0 0 0 1px rgba(103, 213, 255, 0.25);
         }
 
         /* ---- In-Game Quiz Modal ---- */

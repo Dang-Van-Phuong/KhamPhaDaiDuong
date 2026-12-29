@@ -33,6 +33,8 @@ var Level4Scene = new Phaser.Class({
         vienTop.setDisplaySize(vienWidth, vienHeight);
         var vienBottom = this.add.image(config.width / 2, config.height - vienHeight / 2, 'vien');
         vienBottom.setDisplaySize(vienWidth, vienHeight);
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { topY: 100, bottomY: config.height - 100, bubbleCount: 30 });
+        VisualFX.addCockpitHudTrim(this);
 
        this.cameras.main.fadeIn(500, 0, 0, 0);
        // bien cap do
@@ -108,6 +110,7 @@ var Level4Scene = new Phaser.Class({
         this.player.setFlipX(true);
         this.player.anims.play('taungam');
         this.player.setScale(1);
+        this.subFX = VisualFX.attachSubmarineFX(this, this.player, { facingLeft: true });
       
          // nhan phim space thì diem duoc cong
        
@@ -288,6 +291,8 @@ var Level4Scene = new Phaser.Class({
             this.player.setVelocity(0);
             return;
         }
+        if (this.oceanFX) this.oceanFX.update(false);
+        if (this.subFX) this.subFX.update(false);
         // Di chuyển
          if (cursors.left.isDown) {
           this.player.setVelocityX(-550);

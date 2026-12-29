@@ -56,6 +56,8 @@ var Level5Scene = new Phaser.Class({
         vienTop.setDisplaySize(vienWidth, vienHeight);
         var vienBottom = this.add.image(config.width / 2, config.height - vienHeight / 2, 'vien');
         vienBottom.setDisplaySize(vienWidth, vienHeight);
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { topY: 100, bottomY: config.height - 100, bubbleCount: 30 });
+        VisualFX.addCockpitHudTrim(this);
 
         cursors = this.input.keyboard.createCursorKeys();
         // gioi han the gioi
@@ -115,7 +117,8 @@ var Level5Scene = new Phaser.Class({
         this.player = this.physics.add.sprite(1920 / 2 + 800, 1080 / 2 - 200, 'taungam').setCollideWorldBounds(true);
         this.player.setFlipX(true);
         this.player.anims.play('taungam');
-        this.player.setScale(0.8);  // Thay đổi giá trị scale tùy vào kích thước mong muốn
+        this.player.setScale(0.8);
+        this.subFX = VisualFX.attachSubmarineFX(this, this.player, { facingLeft: true });  // Thay đổi giá trị scale tùy vào kích thước mong muốn
 
         // Tao quai vat va nguoi tiep nhien lieu
         this.monsters = this.physics.add.group();
@@ -233,6 +236,7 @@ bomQuaivatCollision: function(bomnguloi, quaivat){
         bomnguloi.destroy();
         this.ScoreCount += 500;
         this.ScoreText.setText('Điểm: ' + this.ScoreCount);
+        VisualFX.spawnImpactFX(this, quaivat.x, quaivat.y, '+100', 0x38bdf8);
         const animation = this.add.sprite(quaivat.x, quaivat.y, 'QuaiVatChet').setScale(2.5);
         animation.anims.play('QuaiVatChet');
         animation.on('animationcomplete', function () {
@@ -274,6 +278,7 @@ bomQuaivatCollision: function(bomnguloi, quaivat){
                     }
                 }, [], this);
                 this.diverTracker.update(status.answeredCorrect);
+                if (this.player) VisualFX.spawnImpactFX(this, this.player.x, this.player.y, '+500', 0xffe066);
             }
 
             if (status.completed) {
@@ -455,6 +460,8 @@ bomQuaivatCollision: function(bomnguloi, quaivat){
             this.player.setVelocity(0);
             return;
         }
+        if (this.oceanFX) this.oceanFX.update(false);
+        if (this.subFX) this.subFX.update(false);
         // Di chuyển
         if (cursors.up.isDown) {
             this.player.setVelocityY(-550);

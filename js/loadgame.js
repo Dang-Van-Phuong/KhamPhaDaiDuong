@@ -20,6 +20,7 @@ var LoadGame = new Phaser.Class({
         var image = this.add.image(0, 0, 'anhnen');
         image.setDisplaySize(1920, 1080);
         image.setOrigin(0, 0);
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 32 });
     
         // dat toa do giua man hinh
         var dangtai = this.add.image(this.game.config.width / 2, this.game.config.height / 2, 'dangtai');
@@ -74,6 +75,12 @@ var LoadGame = new Phaser.Class({
             },
             callbackScope: this
         });
+    },
+
+    update: function () {
+        if (this.oceanFX) {
+            this.oceanFX.update(false);
+        }
     }
 });
 
