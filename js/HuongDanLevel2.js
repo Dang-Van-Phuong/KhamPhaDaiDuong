@@ -192,10 +192,7 @@ var HuongDanLevel2 = new Phaser.Class({
                     case 1:
                         text3.visible = false;
                         text4.visible = true;
-                        this.tron1 = self.add.circle(config.width / 2 - 30 , config.height - 50, 100, 0xFF0000);
-                        this.tron1.setAlpha(0.5);
-                        this.tron1.setDepth(100);
-                        this.tron1.setStrokeStyle(5, 0x000000 ); // Đặt độ rộng và màu cho đường viền
+                        this.tron1 = VisualFX.createSpotlightCallout(self, config.width / 2 - 30, config.height - 50, 220, 0xfbbf24, 'Ngư lôi');
 
                         break;
                     case 2:
@@ -205,15 +202,9 @@ var HuongDanLevel2 = new Phaser.Class({
                         if (this.tron1) {
                             this.tron1.destroy();
                         }
-                        this.tron2 = self.add.circle(175, config.height - 50, 120, 0xFFFF00);
-                        this.tron2.setAlpha(0.5);
-                        this.tron2.setDepth(100); 
-                        this.tron2.setStrokeStyle(5, 0x000000); // Đặt độ rộng và màu cho đường viền
+                        this.tron2 = VisualFX.createSpotlightCallout(self, 175, config.height - 50, 230, 0xff5a5f, '♥ 3 Mạng sống');
                         
-                        this.tron4 = self.add.circle(config.width - 250, config.height - 105, 200, 0x00FF00);
-                        this.tron4.setAlpha(0.5);
-                        this.tron4.setDepth(100);
-                        this.tron4.setStrokeStyle(5, 0x000000); //
+                        this.tron4 = VisualFX.createSpotlightCallout(self, config.width - 250, config.height - 50, 390, 0x34d399, 'Thợ lặn cần rước');
                         break;
                     case 3:
                         // Xóa vòng tròn thứ hai nếu nó tồn tại

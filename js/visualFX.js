@@ -574,6 +574,97 @@
         return container;
     }
 
+    /**
+     * Creates a sleek hollow glowing sonar spotlight frame + floating label badge for tutorial highlights.
+     * Keeps the underlying HUD icon 100% clear while making each callout visually distinct.
+     */
+    function createSpotlightCallout(scene, x, y, boxWidth, colorHex, label) {
+        var w = boxWidth || 220;
+        var h = 86;
+        var color = colorHex || 0x38bdf8;
+        var cssColor = '#' + color.toString(16).padStart(6, '0');
+
+        // Clamp X so badge never clips off screen edges
+        var clampedX = Phaser.Math.Clamp(x, w / 2 + 16, scene.game.config.width - w / 2 - 16);
+        var centerY = scene.game.config.height - 50;
+
+        var group = scene.add.container(0, 0).setDepth(100);
+
+        // Outer pulsing radar glow frame
+        var pulseG = scene.add.graphics();
+        pulseG.lineStyle(5, color, 0.75);
+        pulseG.strokeRoundedRect(-w / 2, -h / 2, w, h, 24);
+        pulseG.setPosition(clampedX, centerY);
+
+        // Main hollow glowing spotlight frame
+        var frameG = scene.add.graphics();
+        frameG.fillStyle(color, 0.12);
+        frameG.fillRoundedRect(clampedX - w / 2, centerY - h / 2, w, h, 22);
+        frameG.lineStyle(4, color, 1);
+        frameG.strokeRoundedRect(clampedX - w / 2, centerY - h / 2, w, h, 22);
+        frameG.lineStyle(2, 0xffffff, 0.6);
+        frameG.strokeRoundedRect(clampedX - w / 2 + 4, centerY - h / 2 + 4, w - 8, h - 8, 18);
+
+        group.add([pulseG, frameG]);
+
+        var tweens = [];
+        tweens.push(scene.tweens.add({
+            targets: pulseG,
+            scaleX: 1.14,
+            scaleY: 1.32,
+            alpha: 0,
+            duration: 1200,
+            repeat: -1,
+            ease: 'Cubic.easeOut'
+        }));
+
+        if (label) {
+            var badgeY = centerY - 94;
+            var badgeCont = scene.add.container(clampedX, badgeY);
+
+            var lblText = scene.add.text(0, 0, label, {
+                fontSize: '28px',
+                fill: '#ffffff',
+                fontFamily: '"Baloo 2", "Nunito", sans-serif',
+                fontStyle: 'bold',
+                shadow: { offsetX: 0, offsetY: 2, color: '#010812', blur: 4, fill: true }
+            }).setOrigin(0.5);
+
+            var bw = Math.max(170, lblText.width + 36);
+            var bh = 48;
+            var bg = scene.add.graphics();
+            bg.fillStyle(0x06182c, 0.94);
+            bg.fillRoundedRect(-bw / 2, -bh / 2, bw, bh, 12);
+            bg.lineStyle(3, color, 1);
+            bg.strokeRoundedRect(-bw / 2, -bh / 2, bw, bh, 12);
+            // Small downward pointer triangle
+            bg.fillStyle(color, 1);
+            bg.fillTriangle(-9, bh / 2, 9, bh / 2, 0, bh / 2 + 11);
+
+            // Colored dot accent on left of badge
+            lblText.setStyle({ fill: cssColor === '#ff5a5f' ? '#ffd0d2' : '#ffffff' });
+
+            badgeCont.add([bg, lblText]);
+            group.add(badgeCont);
+
+            tweens.push(scene.tweens.add({
+                targets: badgeCont,
+                y: badgeY - 8,
+                duration: 750,
+                yoyo: true,
+                repeat: -1,
+                ease: 'Sine.easeInOut'
+            }));
+        }
+
+        return {
+            destroy: function () {
+                tweens.forEach(function (tw) { if (tw && tw.stop) tw.stop(); });
+                if (group && group.active) group.destroy(true);
+            }
+        };
+    }
+
     global.VisualFX = {
         addOceanAtmosphere: addOceanAtmosphere,
         addCockpitHudTrim: addCockpitHudTrim,
@@ -581,6 +672,7 @@
         spawnImpactFX: spawnImpactFX,
         create3DButton: create3DButton,
         createExpeditionDialog: createExpeditionDialog,
-        createExitButton: createExitButton
+        createExitButton: createExitButton,
+        createSpotlightCallout: createSpotlightCallout
     };
 })(window);
