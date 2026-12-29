@@ -19,35 +19,35 @@ var MenuScene = new Phaser.Class({
         var titleText = this.add.text(this.game.config.width / 2, 200, 'Khám phá đại dương', {
             fontSize: '110px',
             fill: '#ff0',
-            fontFamily: 'pixel_font'
+            fontFamily: '"Baloo 2", "Nunito", sans-serif'
         });
 
         titleText.setOrigin(0.5);
 
         // Nút menu
         var startButton = this.createMenuButton("Bắt đầu", this.game.config.width / 2, 400);
-        startButton.setStyle({ fontFamily: 'pixel_font' });
+        startButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
         
         var optionsButton = this.createMenuButton("Cấp độ", this.game.config.width / 2, 550);
-        optionsButton.setStyle({ fontFamily: 'pixel_font' });
+        optionsButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
         
         var quetionsButton = this.createMenuButton("Ngân hàng câu hỏi", this.game.config.width / 2, 700);
-        quetionsButton.setStyle({ fontFamily: 'pixel_font' });
+        quetionsButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
         
         var guideButton = this.createMenuButton("Hướng dẫn", this.game.config.width / 2, 850);
-        guideButton.setStyle({ fontFamily: 'pixel_font' });
+        guideButton.setStyle({ fontFamily: '"Baloo 2", "Nunito", sans-serif' });
 
         var statusText = this.add.text(this.game.config.width / 2, 975, '', {
             fontSize: '34px',
             fill: '#aef6ff',
-            fontFamily: 'Arial, sans-serif',
+            fontFamily: '"Nunito", sans-serif',
             fontStyle: 'bold'
         }).setOrigin(0.5);
 
         var authButton = this.add.text(this.game.config.width - 50, 55, '', {
             fontSize: '34px',
             fill: '#ffe066',
-            fontFamily: 'Arial, sans-serif',
+            fontFamily: '"Nunito", sans-serif',
             fontStyle: 'bold',
             backgroundColor: '#003366',
             padding: { x: 22, y: 12 }
@@ -122,7 +122,7 @@ var MenuScene = new Phaser.Class({
         var button = this.add.text(x, y, text, {
             fontSize: '80px',
             fill: '#fff',
-            fontFamily: 'pixel_font'
+            fontFamily: '"Baloo 2", "Nunito", sans-serif'
         });
         button.setOrigin(0.5);
         return button;
@@ -132,7 +132,7 @@ var MenuScene = new Phaser.Class({
         var button = this.add.text(x, y, text, {
             fontSize: '80px',
             fill: '#fff',
-            fontFamily: 'pixel_font'
+            fontFamily: '"Baloo 2", "Nunito", sans-serif'
         });
 
         button.setOrigin(0.5);

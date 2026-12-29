@@ -35,7 +35,7 @@ var Victoryscene = new Phaser.Class({
         var button = this.add.text(x, y, text, {
             fontSize: '50px',
             fill: '#fff',
-            fontFamily: 'pixel_font'
+            fontFamily: '"Baloo 2", "Nunito", sans-serif'
         });
         
         // Tăng khoảng cách giữa các dòng button

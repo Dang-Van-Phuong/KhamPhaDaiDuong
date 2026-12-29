@@ -54,7 +54,7 @@ var GameOverScene = new Phaser.Class({
         const button = this.add.text(x, y, text, {
             fontSize: '50px',
             fill: '#fff',
-            fontFamily: 'Arial, sans-serif'
+            fontFamily: '"Nunito", sans-serif'
         }).setOrigin(0.5).setInteractive();
 
         button.on('pointerup', callback, this);

@@ -54,7 +54,7 @@ var Level2Scene = new Phaser.Class({
          this.questionProgressText = this.add.text(560, 100, 'Câu hỏi: 0 / ' + this.targetQuestions, {
              fontSize: '50px',
              fill: '#ffe066',
-             fontFamily: 'Arial, sans-serif',
+             fontFamily: '"Nunito", sans-serif',
              fontStyle: 'bold'
          }).setDepth(1);
 
@@ -92,7 +92,7 @@ var Level2Scene = new Phaser.Class({
         this.timerText = this.add.text(config.width / 2 + 70, config.height - 120, this.timer, {
         fontSize: '40px',
         fill: '#ffffff',
-        fontFamily: 'Arial, sans-serif'
+        fontFamily: '"Nunito", sans-serif'
         }).setOrigin(0.5, 0.5).setScale(1.5);
         // Thay đổi trong hàm create
         this.timeImage = this.add.image(config.width / 2, config.height - 170, 'thoigian').setOrigin(0.5, 0).setScale(1.5);
@@ -132,13 +132,13 @@ var Level2Scene = new Phaser.Class({
             loop: true
         });
          // bien cap do
-         var levelText = this.add.text(50, 95, 'Cấp độ: 2', { fontSize: '55px', fill: '#ffffff', fontFamily: 'pixel_font' });
+         var levelText = this.add.text(50, 95, 'Cấp độ: 2', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
          levelText.setDepth(1);
          // bien diem
          this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
              fontSize: '55px',
              fill: '#ffffff',
-             fontFamily: 'Arial, sans-serif'
+             fontFamily: '"Nunito", sans-serif'
          });
          this.ScoreText.setDepth(1);
 

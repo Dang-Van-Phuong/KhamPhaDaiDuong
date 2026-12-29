@@ -39,12 +39,12 @@ var Level4Scene = new Phaser.Class({
        this.isQuestionOpen = false;
        this.questionSession = QuestionManager.createLevelSession(4);
        this.targetQuestions = this.questionSession.targetCount;
-       var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: 'pixel_font' });
+       var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
        levelText.setDepth(1);
        this.questionProgressText = this.add.text(560, 100, 'Câu hỏi: 0 / ' + this.targetQuestions, {
            fontSize: '50px',
            fill: '#ffe066',
-           fontFamily: 'Arial, sans-serif',
+           fontFamily: '"Nunito", sans-serif',
            fontStyle: 'bold'
        }).setDepth(1);
         // bien diem
@@ -52,7 +52,7 @@ var Level4Scene = new Phaser.Class({
         this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
           fontSize: '55px',
           fill: '#ffffff',
-          fontFamily: 'Arial, sans-serif'
+          fontFamily: '"Nunito", sans-serif'
         });
         this.anims.create({
           key: 'taungam',
@@ -67,7 +67,7 @@ var Level4Scene = new Phaser.Class({
         this.nguloiText = this.add.text(config.width -250, config.height -155, this.nguloi, {
           fontSize: '55px',
           fill: '#ffffff',
-          fontFamily: 'pixel_font',
+          fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
          // nut thoat
          var thoatButton = this.add.image(config.width - 30, 100, 'thoat').setOrigin(1, 0).setScale(0.1);
@@ -83,7 +83,7 @@ var Level4Scene = new Phaser.Class({
         this.dieText = this.add.text(920, config.height -155, this.die, {
           fontSize: '55px',
           fill: '#ffffff',
-          fontFamily: 'pixel_font',
+          fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
        // bien oxi
         this.add.image(200, config.height - 120, 'oxi').setScale(1.4);
@@ -92,7 +92,7 @@ var Level4Scene = new Phaser.Class({
         this.oxiText = this.add.text(201, config.height - 155, this.oxi, {
             fontSize: '55px',
             fill: '#ffffff',
-            fontFamily: 'pixel_font',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
            // dem nguoc oxi
         this.countdownEvent = this.time.addEvent({

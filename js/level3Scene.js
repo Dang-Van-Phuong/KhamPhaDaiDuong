@@ -66,7 +66,7 @@ var Level3Scene = new Phaser.Class({
         this.questionProgressText = this.add.text(560, 100, 'Câu hỏi: 0 / ' + this.targetQuestions, {
             fontSize: '50px',
             fill: '#ffe066',
-            fontFamily: 'Arial, sans-serif',
+            fontFamily: '"Nunito", sans-serif',
             fontStyle: 'bold'
         }).setDepth(1);
 
@@ -137,7 +137,7 @@ var Level3Scene = new Phaser.Class({
         this.oxiText = this.add.text(670, config.height - 155, this.oxi, {
             fontSize: '55px',
             fill: '#ffffff',
-            fontFamily: 'pixel_font',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
             // dem nguoc oxi
         this.countdownEvent = this.time.addEvent({
@@ -155,13 +155,13 @@ var Level3Scene = new Phaser.Class({
             loop: true,
         });
         // bien cap do
-        var levelText = this.add.text(50, 95, 'Cấp độ: 3', { fontSize: '55px', fill: '#ffffff', fontFamily: 'pixel_font' });
+        var levelText = this.add.text(50, 95, 'Cấp độ: 3', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
         levelText.setDepth(1);
         // bien diem
         this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
             fontSize: '55px',
             fill: '#ffffff',
-            fontFamily: 'Arial, sans-serif'
+            fontFamily: '"Nunito", sans-serif'
         });
         this.ScoreText.setDepth(1);
 
@@ -170,7 +170,7 @@ var Level3Scene = new Phaser.Class({
         this.nguloiText = this.add.text(1150, config.height - 155, this.nguloi, {
             fontSize: '55px',
             fill: '#ffffff',
-            fontFamily: 'pixel_font',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
         this.bombs = this.physics.add.group();
         this.lastBombTime = 0; // thoi diem cuoi khi ban bom ngu loi

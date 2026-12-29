@@ -52,7 +52,7 @@ var LeverScene = new Phaser.Class({
         var configButton = this.add.text(this.game.config.width / 2, 900, "Cài đặt số câu hỏi & Nhập file", {
             fontSize: '48px',
             fill: '#ffe066',
-            fontFamily: 'Arial, sans-serif',
+            fontFamily: '"Nunito", sans-serif',
             fontStyle: 'bold',
             backgroundColor: '#003366',
             padding: { x: 28, y: 14 }
@@ -82,7 +82,7 @@ var LeverScene = new Phaser.Class({
         var button = this.add.text(x, y, text, {
             fontSize: '80px',
             fill: '#fff',
-            fontFamily: 'pixel_font'
+            fontFamily: '"Baloo 2", "Nunito", sans-serif'
         });
 
         button.setOrigin(0.5);

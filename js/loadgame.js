@@ -52,7 +52,7 @@ var LoadGame = new Phaser.Class({
                 var text = this.add.text(this.game.config.width / 2 + 10, this.game.config.height / 2 + 180, 'Bấm vào chơi!', {
                     fontSize: '80px',
                     fill: '#ff0',// Màu chữ
-                    fontFamily: 'pixel_font'
+                    fontFamily: '"Baloo 2", "Nunito", sans-serif'
 
                 });
                 text.setOrigin(0.5);

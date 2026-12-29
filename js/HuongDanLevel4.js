@@ -85,31 +85,31 @@ var HuongDanLevel4 = new Phaser.Class({
         this.oxiText = this.add.text(150, config.height - 155, this.oxi, {
             fontSize: '55px',
             fill: '#ffffff',
-            fontFamily: 'pixel_font',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }),
         // bien thoi gian
         this.thoigian = 10;
         this.thoigianText = this.add.text(950, config.height - 155, this.thoigian, {
             fontSize: '55px',
             fill: '#ffffff',
-            fontFamily: 'pixel_font',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
          // bien cap do
-         var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: 'pixel_font' });
+         var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
          levelText.setDepth(1);
 
         //  this.nguloi = 20; // ngu loi ban dau
         //  this.nguloiText = this.add.text(1150, config.height - 155, this.nguloi, {
         //      fontSize: '55px',
         //      fill: '#ffffff',
-        //      fontFamily: 'pixel_font',
+        //      fontFamily: '"Baloo 2", "Nunito", sans-serif',
         //  }).setDepth(1);
          // bien diem
          this.ScoreCount = 0,
          this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
              fontSize: '55px',
              fill: '#ffffff',
-             fontFamily: 'Arial, sans-serif'
+             fontFamily: '"Nunito", sans-serif'
          });
          this.ScoreText.setDepth(1);
 
@@ -117,7 +117,7 @@ var HuongDanLevel4 = new Phaser.Class({
          this.ScoreText = this.add.text(1740, 925, this.nguloi, {
              fontSize: '55px',
              fill: '#ffffff',
-             fontFamily: 'Arial, sans-serif'
+             fontFamily: '"Nunito", sans-serif'
          });
          this.ScoreText.setDepth(1);
          var self = this; // Đảm bảo self trỏ đến đúng đối tượng
@@ -149,7 +149,7 @@ var HuongDanLevel4 = new Phaser.Class({
                 var style2 = {
                     fontSize: '80px',
                     fill: '#FF0000',
-                    fontFamily: 'Arial',
+                    fontFamily: '"Nunito", sans-serif',
                     align: 'center',
                     baselineY: 0,
                 };
@@ -164,7 +164,7 @@ var HuongDanLevel4 = new Phaser.Class({
                 var style3 = {
                     fontSize: '55px', 
                     fill: 0xFFFFFF, // Màu trắng
-                    fontFamily: 'Arial',
+                    fontFamily: '"Nunito", sans-serif',
                     align: 'center',
                     lineSpacing: 40,  // Điều chỉnh khoảng cách giữa các dòng
                 };
@@ -176,7 +176,7 @@ var HuongDanLevel4 = new Phaser.Class({
                var style4 = {
                    fontSize: '55px',
                    fill: 0xFFFFFF, // Màu trắng
-                   fontFamily: 'Arial',
+                   fontFamily: '"Nunito", sans-serif',
                    align: 'center',
                    lineSpacing: 40,  // Điều chỉnh khoảng cách giữa các dòng
                };
@@ -189,7 +189,7 @@ var HuongDanLevel4 = new Phaser.Class({
                var style5 = {
                    fontSize: '55px',
                    fill: 0xFFFFFF, // Màu trắng
-                   fontFamily: 'Arial',
+                   fontFamily: '"Nunito", sans-serif',
                    align: 'center',
                    lineSpacing: 40,  // Điều chỉnh khoảng cách giữa các dòng
                };
@@ -207,7 +207,7 @@ var HuongDanLevel4 = new Phaser.Class({
                 var buttonText = self.add.text(button.x, button.y, 'Tiếp tục', {
                     fontSize: '35px',
                     fill: '0xFFFFFF',
-                    fontFamily: 'Arial, sans-serif',
+                    fontFamily: '"Nunito", sans-serif',
                     align: 'center',
                 });
                 buttonText.setOrigin(0.5);
