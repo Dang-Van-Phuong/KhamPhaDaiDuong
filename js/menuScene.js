@@ -19,8 +19,8 @@ var MenuScene = new Phaser.Class({
         this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 28 });
 
         // Tiêu đề phong cách 3D thám hiểm (kim loại vàng đồng, không hoạt hình)
-        var titleText = this.add.text(cx, 175, 'KHÁM PHÁ ĐẠI DƯƠNG', {
-            fontSize: '96px',
+        var titleText = this.add.text(cx, 200, 'KHÁM PHÁ ĐẠI DƯƠNG', {
+            fontSize: '104px',
             fill: '#f7e3b5',
             stroke: '#031224',
             strokeThickness: 10,
@@ -29,31 +29,9 @@ var MenuScene = new Phaser.Class({
             shadow: { offsetX: 0, offsetY: 8, color: '#010812', blur: 16, fill: true }
         }).setOrigin(0.5).setDepth(2);
 
-        // Đường kẻ đồng thau thám hiểm & phụ đề
-        var divider = this.add.graphics().setDepth(2);
-        divider.lineStyle(2, 0xd9a84e, 0.8);
-        divider.lineBetween(cx - 260, 244, cx - 32, 244);
-        divider.lineBetween(cx + 32, 244, cx + 260, 244);
-        divider.fillStyle(0xf2c96b, 0.95);
-        divider.fillPoints([
-            { x: cx, y: 235 },
-            { x: cx + 10, y: 244 },
-            { x: cx, y: 253 },
-            { x: cx - 10, y: 244 }
-        ], true);
-
-        this.add.text(cx, 282, 'HÀNH TRÌNH THÁM HIỂM ĐÁY BIỂN SÂU', {
-            fontSize: '26px',
-            fill: '#8cd9ff',
-            fontFamily: '"Nunito", sans-serif',
-            fontStyle: 'bold',
-            letterSpacing: 4,
-            shadow: { offsetX: 0, offsetY: 2, color: '#010a14', blur: 6, fill: true }
-        }).setOrigin(0.5).setDepth(2);
-
         this.tweens.add({
             targets: titleText,
-            y: 181,
+            y: 206,
             duration: 2400,
             yoyo: true,
             repeat: -1,

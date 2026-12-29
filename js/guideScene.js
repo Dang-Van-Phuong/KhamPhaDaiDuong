@@ -30,10 +30,7 @@ var GuideScene = new Phaser.Class({
         overlay.innerHTML = [
             '<div class="tholan-guide-panel" role="dialog" aria-modal="true">',
             '  <div class="tholan-guide-header">',
-            '    <div>',
-            '      <h2>Hướng Dẫn Chơi — Khám Phá Đại Dương</h2>',
-            '      <p class="tholan-bank-sub">Lái tàu ngầm, rước thợ lặn và trả lời đúng câu hỏi để vượt qua 5 màn!</p>',
-            '    </div>',
+            '    <h2>Hướng Dẫn Chơi — Khám Phá Đại Dương</h2>',
             '    <button type="button" class="tholan-btn tholan-btn-primary" id="tholan-guide-back">← Quay lại</button>',
             '  </div>',
             '  <div class="tholan-tabs">',

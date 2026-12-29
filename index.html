@@ -11,31 +11,31 @@
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-    <script src="js/visualFX.js?v=12"></script>
-    <script src="js/authManager.js?v=12"></script>
-    <script src="js/questionManager.js?v=12"></script>
-    <script src="js/authUI.js?v=12"></script>
-    <script src="js/questionBankUI.js?v=12"></script>
+    <script src="js/visualFX.js?v=13"></script>
+    <script src="js/authManager.js?v=13"></script>
+    <script src="js/questionManager.js?v=13"></script>
+    <script src="js/authUI.js?v=13"></script>
+    <script src="js/questionBankUI.js?v=13"></script>
 
-    <script src="js/menuScene.js?v=12"></script>
-    <script src="js/loadgame.js?v=12"></script>
-    <script src="js/levelScene.js?v=12"></script>
-    <script src="js/guideScene.js?v=12"></script>
-    <script src="js/VictoryScene.js?v=12"></script>
-    <script src="js/Gameoverscene.js?v=12"></script>
-    <script src="js/Dangnhapscene.js?v=12"></script>
+    <script src="js/menuScene.js?v=13"></script>
+    <script src="js/loadgame.js?v=13"></script>
+    <script src="js/levelScene.js?v=13"></script>
+    <script src="js/guideScene.js?v=13"></script>
+    <script src="js/VictoryScene.js?v=13"></script>
+    <script src="js/Gameoverscene.js?v=13"></script>
+    <script src="js/Dangnhapscene.js?v=13"></script>
 
-    <script src="js/HuongDanLevel1.js?v=12"></script>
-    <script src="js/HuongDanLevel2.js?v=12"></script>
-    <script src="js/HuongDanLevel3.js?v=12"></script>
-    <script src="js/HuongDanLevel4.js?v=12"></script>
-    <script src="js/HuongDanLevel5.js?v=12"></script>
+    <script src="js/HuongDanLevel1.js?v=13"></script>
+    <script src="js/HuongDanLevel2.js?v=13"></script>
+    <script src="js/HuongDanLevel3.js?v=13"></script>
+    <script src="js/HuongDanLevel4.js?v=13"></script>
+    <script src="js/HuongDanLevel5.js?v=13"></script>
 
-    <script src="js/level1Scene.js?v=12"></script>
-    <script src="js/level2Scene.js?v=12"></script>
-    <script src="js/level3Scene.js?v=12"></script>
-    <script src="js/level4Scene.js?v=12"></script>
-    <script src="js/level5Scene.js?v=12"></script>
+    <script src="js/level1Scene.js?v=13"></script>
+    <script src="js/level2Scene.js?v=13"></script>
+    <script src="js/level3Scene.js?v=13"></script>
+    <script src="js/level4Scene.js?v=13"></script>
+    <script src="js/level5Scene.js?v=13"></script>
 
     <style>
         html, body {
@@ -768,15 +768,16 @@
 
         /* ---- Guide Overlay ---- */
         .tholan-guide-panel {
-            width: min(1440px, 96vw);
-            max-height: 94vh;
+            width: min(1620px, 97vw);
+            min-height: 82vh;
+            max-height: 95vh;
             display: flex;
             flex-direction: column;
-            background: linear-gradient(180deg, #0b294d 0%, #071b36 100%);
+            background: linear-gradient(180deg, #0b2642 0%, #06182c 100%);
             color: #eaf4ff;
-            border: 4px solid #2b82c9;
-            border-radius: 26px;
-            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+            border: 4px solid #d9a84e;
+            border-radius: 24px;
+            box-shadow: 0 30px 85px rgba(0, 0, 0, 0.78);
             overflow: hidden;
         }
 
@@ -785,39 +786,34 @@
             align-items: center;
             justify-content: space-between;
             gap: 18px;
-            padding: 24px 34px;
-            background: rgba(4, 18, 38, 0.88);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 24px 38px;
+            background: rgba(4, 18, 38, 0.9);
+            border-bottom: 1px solid rgba(217, 168, 78, 0.35);
             flex-wrap: wrap;
         }
 
         .tholan-guide-header h2 {
             margin: 0;
-            font-size: clamp(28px, 3vw, 40px);
-            color: #ffe066;
-        }
-
-        .tholan-guide-header .tholan-bank-sub {
-            font-size: clamp(16px, 1.6vw, 20px);
-            margin-top: 4px;
+            font-size: clamp(30px, 3.2vw, 44px);
+            color: #f7e3b5;
         }
 
         .tholan-guide-header .tholan-btn {
-            font-size: 19px;
-            padding: 13px 24px;
+            font-size: 21px;
+            padding: 14px 26px;
             border-radius: 12px;
         }
 
         .tholan-guide-panel .tholan-tabs {
-            padding: 12px 34px 0;
+            padding: 12px 38px 0;
         }
         .tholan-guide-panel .tholan-tab {
-            font-size: 20px;
-            padding: 13px 22px;
+            font-size: 22px;
+            padding: 14px 24px;
         }
 
         .tholan-guide-body {
-            padding: 26px 34px 34px;
+            padding: 28px 38px 36px;
             overflow-y: auto;
             flex: 1;
         }
@@ -825,7 +821,7 @@
         .tholan-guide-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
+            gap: 24px;
         }
 
         @media (max-width: 860px) {
@@ -836,23 +832,23 @@
         }
 
         .tholan-guide-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 2px solid rgba(116, 192, 252, 0.24);
+            background: rgba(255, 255, 255, 0.055);
+            border: 2px solid rgba(74, 163, 200, 0.3);
             border-radius: 18px;
-            padding: 24px 28px;
+            padding: 26px 30px;
         }
 
         .tholan-guide-card h3 {
             margin: 0 0 18px;
-            font-size: clamp(22px, 2.2vw, 28px);
-            color: #74c0fc;
+            font-size: clamp(24px, 2.4vw, 30px);
+            color: #f2c96b;
         }
 
         .tholan-control-row {
             display: flex;
             align-items: center;
-            gap: 22px;
-            margin-bottom: 18px;
+            gap: 24px;
+            margin-bottom: 20px;
         }
         .tholan-control-row:last-child { margin-bottom: 0; }
 
@@ -872,96 +868,96 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 52px;
-            height: 48px;
-            padding: 0 12px;
+            min-width: 56px;
+            height: 52px;
+            padding: 0 14px;
             border-radius: 10px;
-            background: linear-gradient(180deg, #1c4e80 0%, #103257 100%);
-            border: 2px solid #4dabf7;
+            background: linear-gradient(180deg, #164166 0%, #0b2640 100%);
+            border: 2px solid #d9a84e;
             border-bottom-width: 5px;
-            color: #ffe066;
+            color: #f7e3b5;
             font-family: 'Baloo 2', sans-serif;
-            font-size: 23px;
+            font-size: 25px;
             font-weight: 800;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
         }
         .tholan-key-wide {
-            min-width: 158px;
-            font-size: 20px;
+            min-width: 170px;
+            font-size: 22px;
             letter-spacing: 1px;
         }
 
         .tholan-control-desc {
-            font-size: clamp(17px, 1.6vw, 21px);
+            font-size: clamp(19px, 1.75vw, 23px);
             line-height: 1.5;
-            color: #e2f1ff;
+            color: #e6f4ff;
         }
 
         .tholan-mission-list {
             margin: 0;
-            padding-left: 24px;
-            font-size: clamp(17px, 1.6vw, 21px);
+            padding-left: 26px;
+            font-size: clamp(19px, 1.75vw, 23px);
             line-height: 1.6;
-            color: #e2f1ff;
+            color: #e6f4ff;
         }
-        .tholan-mission-list li { margin-bottom: 12px; }
+        .tholan-mission-list li { margin-bottom: 14px; }
         .tholan-mission-list li:last-child { margin-bottom: 0; }
-        .tholan-mission-list strong { color: #ffe066; }
+        .tholan-mission-list strong { color: #f2c96b; }
 
         .tholan-icon-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 18px;
         }
 
         .tholan-icon-item {
             display: flex;
             align-items: center;
-            gap: 16px;
-            background: rgba(4, 18, 38, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            gap: 18px;
+            background: rgba(4, 18, 38, 0.58);
+            border: 1.5px solid rgba(74, 163, 200, 0.24);
             border-radius: 14px;
-            padding: 14px 16px;
+            padding: 16px 18px;
         }
         .tholan-icon-item strong {
             display: block;
-            font-size: 19px;
-            color: #ffffff;
+            font-size: 21px;
+            color: #f7e3b5;
         }
         .tholan-icon-item span {
             display: block;
-            font-size: 16px;
-            color: #b8daf7;
+            font-size: 17.5px;
+            color: #cce6fc;
             line-height: 1.35;
             margin-top: 3px;
         }
 
         .tholan-icon-preview {
-            flex: 0 0 60px;
-            width: 60px;
-            height: 60px;
+            flex: 0 0 66px;
+            width: 66px;
+            height: 66px;
             border-radius: 12px;
-            background: rgba(77, 171, 247, 0.16);
+            background: rgba(74, 163, 200, 0.16);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
         }
         .tholan-icon-preview img {
-            max-width: 48px;
-            max-height: 48px;
+            max-width: 52px;
+            max-height: 52px;
             image-rendering: pixelated;
         }
         .tholan-sprite-diver {
             background-image: url('assets/NguoiNhienLieu.png');
             background-position: 0 0;
-            background-size: 300px 360px;
+            background-size: 330px 396px;
             image-rendering: pixelated;
         }
         .tholan-sprite-heart {
             background-image: url('assets/CoHoi.png');
-            background-position: 6px 10px;
-            background-size: 175px auto;
+            background-position: 6px 11px;
+            background-size: 192px auto;
             background-repeat: no-repeat;
             image-rendering: pixelated;
         }
@@ -969,46 +965,47 @@
         .tholan-steps-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
+            gap: 24px;
         }
 
         .tholan-step-card {
-            background: rgba(255, 255, 255, 0.06);
-            border: 2px solid rgba(116, 192, 252, 0.25);
+            background: rgba(255, 255, 255, 0.055);
+            border: 2px solid rgba(74, 163, 200, 0.3);
             border-radius: 18px;
-            padding: 26px;
+            padding: 28px;
         }
         .tholan-step-num {
-            width: 52px;
-            height: 52px;
+            width: 56px;
+            height: 56px;
             border-radius: 14px;
-            background: #1c7ed6;
-            color: #ffe066;
+            background: #123c60;
+            border: 2px solid #d9a84e;
+            color: #f7e3b5;
             font-family: 'Baloo 2', sans-serif;
-            font-size: 28px;
+            font-size: 30px;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         .tholan-step-card h3 {
-            margin: 0 0 10px;
-            font-size: 24px;
-            color: #ffe066;
+            margin: 0 0 12px;
+            font-size: 26px;
+            color: #f2c96b;
         }
         .tholan-step-card p {
             margin: 0;
-            font-size: 18.5px;
+            font-size: 20px;
             line-height: 1.55;
-            color: #e2f1ff;
+            color: #e6f4ff;
         }
         .tholan-step-card code {
             background: rgba(0, 0, 0, 0.35);
             padding: 3px 8px;
             border-radius: 6px;
-            color: #ffe066;
-            font-size: 17.5px;
+            color: #f7e3b5;
+            font-size: 19px;
         }
     </style>
 
