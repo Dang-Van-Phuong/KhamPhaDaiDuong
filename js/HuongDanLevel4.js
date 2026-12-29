@@ -33,7 +33,7 @@ var HuongDanLevel4 = new Phaser.Class({
             bgParallax2 = this.add.tileSprite(1920 / 2, 1080 / 2, config.width, config.height - 200, 'anhnen4.2');
           
                     // vien anh
-            var vienHeight = 170;
+            var vienHeight = 100;
             var vienWidth = config.width;
 
             var vienTop = this.add.image(config.width / 2, vienHeight / 2, 'vien');
@@ -41,10 +41,10 @@ var HuongDanLevel4 = new Phaser.Class({
             var vienBottom = this.add.image(config.width / 2, config.height - vienHeight / 2, 'vien');
             vienBottom.setDisplaySize(vienWidth, vienHeight);
                 // hien hinh anh len man hinh
-            this.add.image(950, config.height - 120, 'icon_die').setScale(1.4);
-            // this.add.image(config.width / 2 + 175, config.height - 125, 'nguloi').setScale(1.4);
-            this.add.image(175, config.height - 125, 'oxi').setScale(1.2);
-            this.add.image(config.width - 250, config.height - 125, 'bom4').setScale(0.2);
+            this.add.image(950, config.height - 50, 'icon_die').setScale(1.4);
+            // this.add.image(config.width / 2 + 175, config.height - 50, 'nguloi').setScale(1.15);
+            this.add.image(175, config.height - 50, 'oxi').setScale(1.2);
+            this.add.image(config.width - 250, config.height - 50, 'bom4').setScale(0.2);
          
          this.anims.create({
             key: 'taungam',
@@ -82,31 +82,31 @@ var HuongDanLevel4 = new Phaser.Class({
         
         // bien thoi gian
         this.oxi = 2000;
-        this.oxiText = this.add.text(150, config.height - 155, this.oxi, {
+        this.oxiText = this.add.text(150, config.height - 84, this.oxi, {
             fontSize: '55px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }),
         // bien thoi gian
         this.thoigian = 10;
-        this.thoigianText = this.add.text(950, config.height - 155, this.thoigian, {
+        this.thoigianText = this.add.text(950, config.height - 84, this.thoigian, {
             fontSize: '55px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
          // bien cap do
-         var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+         var levelText = this.add.text(50, 18, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
          levelText.setDepth(1);
 
         //  this.nguloi = 20; // ngu loi ban dau
-        //  this.nguloiText = this.add.text(1150, config.height - 155, this.nguloi, {
+        //  this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, {
         //      fontSize: '55px',
         //      fill: '#ffffff',
         //      fontFamily: '"Baloo 2", "Nunito", sans-serif',
         //  }).setDepth(1);
          // bien diem
          this.ScoreCount = 0,
-         this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
+         this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
              fontSize: '55px',
              fill: '#ffffff',
              fontFamily: '"Nunito", sans-serif'
@@ -228,7 +228,7 @@ var HuongDanLevel4 = new Phaser.Class({
                     case 1:
                         text3.visible = false;
                         text4.visible = true;
-                        this.tron1 = self.add.circle(config.width / 2 - 30 , config.height - 125, 100, 0xFF0000);
+                        this.tron1 = self.add.circle(config.width / 2 - 30 , config.height - 50, 100, 0xFF0000);
                         this.tron1.setAlpha(0.5);
                         this.tron1.setDepth(100);
                         this.tron1.setStrokeStyle(5, 0x000000 ); // Đặt độ rộng và màu cho đường viền
@@ -241,7 +241,7 @@ var HuongDanLevel4 = new Phaser.Class({
                         if (this.tron1) {
                             this.tron1.destroy();
                         }
-                        this.tron2 = self.add.circle(175, config.height - 125, 120, 0xFFFF00);
+                        this.tron2 = self.add.circle(175, config.height - 50, 120, 0xFFFF00);
                         this.tron2.setAlpha(0.5);
                         this.tron2.setDepth(100); 
                         this.tron2.setStrokeStyle(5, 0x000000); // Đặt độ rộng và màu cho đường viền

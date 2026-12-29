@@ -28,7 +28,7 @@ var Level2Scene = new Phaser.Class({
         bgParallax1 = this.add.tileSprite(1920 / 2, 1080 / 2, config.width, config.height - 200, 'anhnen2.1');
         bgParallax2 = this.add.tileSprite(1920 / 2, 1080 / 2, config.width, config.height - 200, 'anhnen2.2');
         // vien anh
-        var vienHeight = 170;
+        var vienHeight = 100;
         var vienWidth = config.width;
 
         var vienTop = this.add.image(config.width / 2, vienHeight / 2, 'vien');
@@ -39,7 +39,7 @@ var Level2Scene = new Phaser.Class({
 
        this.cameras.main.fadeIn(500, 0, 0, 0);
 
-       this.add.image(175, config.height - 125, 'CoHoi', 'threeLives').setScale(1.1);
+       this.add.image(175, config.height - 50, 'CoHoi', 'threeLives').setScale(0.95);
 
          // cac bien
          this.ScoreCount = 0;
@@ -83,13 +83,13 @@ var Level2Scene = new Phaser.Class({
         // thoi gian
        // Thay đổi trong hàm create
         this.timer = Math.max(30, this.targetQuestions * 8);
-        this.timerText = this.add.text(config.width / 2 + 70, config.height - 120, this.timer, {
+        this.timerText = this.add.text(config.width / 2 + 70, config.height - 50, this.timer, {
         fontSize: '40px',
         fill: '#ffffff',
         fontFamily: '"Nunito", sans-serif'
         }).setOrigin(0.5, 0.5).setScale(1.5);
         // Thay đổi trong hàm create
-        this.timeImage = this.add.image(config.width / 2, config.height - 170, 'thoigian').setOrigin(0.5, 0).setScale(1.5);
+        this.timeImage = this.add.image(config.width / 2, config.height - 92, 'thoigian').setOrigin(0.5, 0).setScale(1.5);
         this.countdownEvent = this.time.addEvent({
             delay: 1000,
             callback: function () {
@@ -106,7 +106,7 @@ var Level2Scene = new Phaser.Class({
         });
        console.log('Đã vào lever2.scene');
         // nut thoat
-        var thoatButton = this.add.image(config.width -20, 100, 'thoat').setOrigin(1, 0).setScale(0.1);
+        var thoatButton = this.add.image(config.width - 30, 50, 'thoat').setOrigin(1, 0.5).setScale(0.085);
         thoatButton.setInteractive();
         thoatButton.on('pointerup', function () {
             QuestionManager.forceCloseQuestionModal();
@@ -126,10 +126,10 @@ var Level2Scene = new Phaser.Class({
             loop: true
         });
          // bien cap do
-         var levelText = this.add.text(50, 95, 'Cấp độ: 2', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+         var levelText = this.add.text(50, 18, 'Cấp độ: 2', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
          levelText.setDepth(1);
          // bien diem
-         this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
+         this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
              fontSize: '55px',
              fill: '#ffffff',
              fontFamily: '"Nunito", sans-serif'
@@ -224,7 +224,7 @@ var Level2Scene = new Phaser.Class({
             if (!this.isQuestionOpen) {
                 const monster = this.physics.add.sprite(
                     config.width + Phaser.Math.Between(100, 500),
-                    Phaser.Math.Between(230, 860),
+                    Phaser.Math.Between(150, 930),
                     'quaivat'
                 ).setCollideWorldBounds(true);
                 this.monsters.add(monster);
@@ -262,11 +262,11 @@ var Level2Scene = new Phaser.Class({
                 }, [], this);
         
                 if (this.CoHoi === 2) {
-                    this.add.image(175, config.height - 125, 'CoHoi', 'twoLives').setScale(1.1);
+                    this.add.image(175, config.height - 50, 'CoHoi', 'twoLives').setScale(0.95);
                 } else if (this.CoHoi === 1) {
-                    this.add.image(175, config.height - 125, 'CoHoi', 'oneLife').setScale(1.1);
+                    this.add.image(175, config.height - 50, 'CoHoi', 'oneLife').setScale(0.95);
                 } else {
-                    this.add.image(175, config.height - 125, 'CoHoi', 'zeroLives').setScale(1.1);
+                    this.add.image(175, config.height - 50, 'CoHoi', 'zeroLives').setScale(0.95);
                 }
         
                 this.LostLife = true;
@@ -361,10 +361,10 @@ var Level2Scene = new Phaser.Class({
                 this.player.setVelocity(0);
             }
              // gioi han di chuyen cua tau ngam
-            if (this.player.y < 200) {
-                this.player.y = 200;
-            } else if (this.player.y > 880) {
-                this.player.y = 880;
+            if (this.player.y < 140) {
+                this.player.y = 140;
+            } else if (this.player.y > 940) {
+                this.player.y = 940;
             }
        
     },

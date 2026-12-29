@@ -877,15 +877,15 @@
             }
         }
 
-        var y = scene.game.config.height - 125;
-        var rightEdge = scene.game.config.width - 55;
+        var y = scene.game.config.height - 50;
+        var rightEdge = scene.game.config.width - 45;
         var icons = [];
         var countText = null;
 
         if (totalCount <= 10) {
-            // Fit neatly inside the right side of the bottom bar (max ~540px wide)
-            var scale = totalCount <= 5 ? 1.4 : (totalCount <= 7 ? 1.15 : 0.95);
-            var step = Math.round(64 * scale * 0.96);
+            // Fit neatly inside the right side of the 100px bottom bar
+            var scale = totalCount <= 5 ? 1.15 : (totalCount <= 7 ? 1.0 : 0.85);
+            var step = Math.round(64 * scale * 0.98);
             var totalWidth = (totalCount - 1) * step;
             var startX = rightEdge - totalWidth - Math.round(32 * scale);
 
@@ -897,11 +897,11 @@
             }
         } else {
             // For > 10 divers, show 1 colored diver icon + clean numeric progress
-            scene.add.image(rightEdge - 210, y, 'Nguoinhienlieu', 'singleDiverSaved')
-                .setScale(1.35)
+            scene.add.image(rightEdge - 200, y, 'Nguoinhienlieu', 'singleDiverSaved')
+                .setScale(1.15)
                 .setDepth(2);
-            countText = scene.add.text(rightEdge - 145, y, '0 / ' + totalCount, {
-                fontSize: '52px',
+            countText = scene.add.text(rightEdge - 140, y, '0 / ' + totalCount, {
+                fontSize: '48px',
                 fill: '#ffffff',
                 fontFamily: '"Baloo 2", "Nunito", sans-serif',
                 fontStyle: 'bold'

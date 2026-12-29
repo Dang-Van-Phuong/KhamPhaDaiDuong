@@ -26,7 +26,7 @@ var Level4Scene = new Phaser.Class({
         bgParallax1 = this.add.tileSprite(1920 / 2, 1080 / 2, config.width, config.height - 200, 'anhnen4.1');
         bgParallax2 = this.add.tileSprite(1920 / 2, 1080 / 2, config.width, config.height - 200, 'anhnen4.2');
         // vien anh
-        var vienHeight = 170;
+        var vienHeight = 100;
         var vienWidth = config.width;
 
         var vienTop = this.add.image(config.width / 2, vienHeight / 2, 'vien');
@@ -39,11 +39,11 @@ var Level4Scene = new Phaser.Class({
        this.isQuestionOpen = false;
        this.questionSession = QuestionManager.createLevelSession(4);
        this.targetQuestions = this.questionSession.targetCount;
-       var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+       var levelText = this.add.text(50, 18, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
        levelText.setDepth(1);
         // bien diem
         this.ScoreCount = 0;
-        this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
+        this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
           fontSize: '55px',
           fill: '#ffffff',
           fontFamily: '"Nunito", sans-serif'
@@ -56,15 +56,15 @@ var Level4Scene = new Phaser.Class({
         });
     
         // bien dem ngu loi
-        this.add.image(config.width -200, config.height - 120,'bomicon').setScale(3);
+        this.add.image(config.width -200, config.height - 50,'bomicon').setScale(2.2);
         this.nguloi = Math.max(18, this.targetQuestions * 3);
-        this.nguloiText = this.add.text(config.width -250, config.height -155, this.nguloi, {
+        this.nguloiText = this.add.text(config.width -250, config.height - 84, this.nguloi, {
           fontSize: '55px',
           fill: '#ffffff',
           fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
          // nut thoat
-         var thoatButton = this.add.image(config.width - 30, 100, 'thoat').setOrigin(1, 0).setScale(0.1);
+         var thoatButton = this.add.image(config.width - 30, 50, 'thoat').setOrigin(1, 0.5).setScale(0.085);
          thoatButton.setInteractive();
          thoatButton.on('pointerup', function () {
              QuestionManager.forceCloseQuestionModal();
@@ -72,18 +72,18 @@ var Level4Scene = new Phaser.Class({
  
          }, this);
         // bien dem luot quai vat die (so cau hoi con lai)
-        this.add.image(900, config.height - 120,'icon_die').setScale(1.4);
+        this.add.image(900, config.height - 50,'icon_die').setScale(1.4);
         this.die = this.targetQuestions;
-        this.dieText = this.add.text(920, config.height -155, this.die, {
+        this.dieText = this.add.text(920, config.height - 84, this.die, {
           fontSize: '55px',
           fill: '#ffffff',
           fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
        // bien oxi
-        this.add.image(200, config.height - 120, 'oxi').setScale(1.4);
+        this.add.image(200, config.height - 50, 'oxi').setScale(1.15);
 
         this.oxi = Math.max(2000, this.targetQuestions * 350);
-        this.oxiText = this.add.text(201, config.height - 155, this.oxi, {
+        this.oxiText = this.add.text(201, config.height - 84, this.oxi, {
             fontSize: '55px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
@@ -104,7 +104,7 @@ var Level4Scene = new Phaser.Class({
         });
         // tao tau ngam
       
-        this.player = this.physics.add.sprite(config.width /2, 230, 'taungam').setCollideWorldBounds(true);
+        this.player = this.physics.add.sprite(config.width / 2, 165, 'taungam').setCollideWorldBounds(true);
         this.player.setFlipX(true);
         this.player.anims.play('taungam');
         this.player.setScale(1);
@@ -141,7 +141,7 @@ var Level4Scene = new Phaser.Class({
         const spawnSide = Math.random() < 0.5 ? 'left' : 'right'; // Ngẫu nhiên chọn bên trái hoặc phải
         const spawnX = spawnSide === 'left' ? 50 : config.width - 50; // Xác định tọa độ X dựa trên bên xuất hiện
     
-        const quaivat = quaivats.create(spawnX, config.height - 250, 'Quaivat').setScale(4);
+        const quaivat = quaivats.create(spawnX, config.height - 165, 'Quaivat').setScale(4);
         quaivat.isYellow = this.monsterCounter % 3 === 0; // Đánh dấu quái vật màu vàng
     
         if (quaivat.isYellow) {

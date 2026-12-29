@@ -47,7 +47,7 @@ var Level3Scene = new Phaser.Class({
         bgParallax4 = this.add.tileSprite(1920 / 2, 1080 / 2, config.width, config.height - 200, 'anhnen1.4');
 
         // vien anh
-        var vienHeight = 170;
+        var vienHeight = 100;
         var vienWidth = config.width;
 
         var vienTop = this.add.image(config.width / 2, vienHeight / 2, 'vien');
@@ -57,11 +57,11 @@ var Level3Scene = new Phaser.Class({
 
         cursors = this.input.keyboard.createCursorKeys();
         // gioi han the gioi
-        this.physics.world.setBounds(0, 70, this.game.config.width, this.game.config.height - 200);
+        this.physics.world.setBounds(0, 100, this.game.config.width, this.game.config.height - 200);
         // hien hinh anh len man hinh
-        this.add.image(700, config.height - 120, 'oxi').setScale(1.4);
-        this.add.image(config.width / 2 + 175, config.height - 125, 'nguloi').setScale(1.4);
-        this.add.image(175, config.height - 125, 'CoHoi', 'threeLives').setScale(1.1);
+        this.add.image(700, config.height - 50, 'oxi').setScale(1.15);
+        this.add.image(config.width / 2 + 175, config.height - 50, 'nguloi').setScale(1.15);
+        this.add.image(175, config.height - 50, 'CoHoi', 'threeLives').setScale(0.95);
         this.diverTracker = QuestionManager.createDiverTracker(this, this.targetQuestions);
 
         // animation
@@ -101,7 +101,7 @@ var Level3Scene = new Phaser.Class({
 		});
         console.log('Đã vào lever3.scene');
         // nut thoat
-        var thoatButton = this.add.image(config.width - 30, 100, 'thoat').setOrigin(1, 0).setScale(0.1);
+        var thoatButton = this.add.image(config.width - 30, 50, 'thoat').setOrigin(1, 0.5).setScale(0.085);
         thoatButton.setInteractive();
         thoatButton.on('pointerup', function () {
             QuestionManager.forceCloseQuestionModal();
@@ -128,7 +128,7 @@ var Level3Scene = new Phaser.Class({
 
         // bien oxi
         this.oxi = 3000;
-        this.oxiText = this.add.text(670, config.height - 155, this.oxi, {
+        this.oxiText = this.add.text(670, config.height - 84, this.oxi, {
             fontSize: '55px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
@@ -149,10 +149,10 @@ var Level3Scene = new Phaser.Class({
             loop: true,
         });
         // bien cap do
-        var levelText = this.add.text(50, 95, 'Cấp độ: 3', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+        var levelText = this.add.text(50, 18, 'Cấp độ: 3', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
         levelText.setDepth(1);
         // bien diem
-        this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
+        this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
             fontSize: '55px',
             fill: '#ffffff',
             fontFamily: '"Nunito", sans-serif'
@@ -161,7 +161,7 @@ var Level3Scene = new Phaser.Class({
 
          // nhan phim space thì diem duoc cong
          this.nguloi = 20; // ngu loi ban dau
-        this.nguloiText = this.add.text(1150, config.height - 155, this.nguloi, {
+        this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, {
             fontSize: '55px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
@@ -266,13 +266,13 @@ var Level3Scene = new Phaser.Class({
                 taungam.clearTint();
             }, [], this);
             if (this.CoHoi === 2) {
-              this.add.image(175, config.height - 125, 'CoHoi', 'twoLives').setScale(1.1);
+              this.add.image(175, config.height - 50, 'CoHoi', 'twoLives').setScale(0.95);
             }
             else if (this.CoHoi === 1) {
-              this.add.image(175, config.height - 125, 'CoHoi', 'oneLife').setScale(1.1);
+              this.add.image(175, config.height - 50, 'CoHoi', 'oneLife').setScale(0.95);
             }
             else {
-              this.add.image(175, config.height - 125, 'CoHoi', 'zeroLives').setScale(1.1);
+              this.add.image(175, config.height - 50, 'CoHoi', 'zeroLives').setScale(0.95);
             }
             this.LostLife = true;
         if (this.CoHoi === 0)   {
@@ -299,7 +299,7 @@ var Level3Scene = new Phaser.Class({
         if (this.isQuestionOpen) return;
         const swimmer = this.physics.add.sprite(
             Phaser.Math.Between(0, 20),
-            Phaser.Math.Between(200, 880),
+            Phaser.Math.Between(145, 935),
             'tiepnhienlieu'
         ).setCollideWorldBounds(true);
 
@@ -330,7 +330,7 @@ var Level3Scene = new Phaser.Class({
         if (this.isQuestionOpen) return;
         const monster = this.physics.add.sprite(
             Phaser.Math.Between(0, 20),
-            Phaser.Math.Between(200, 880),
+            Phaser.Math.Between(145, 935),
             'QuaiVat_Lever3'
         ).setCollideWorldBounds(true);
     
@@ -365,9 +365,9 @@ var Level3Scene = new Phaser.Class({
                     const newY = monster.y + monster.directionY * delta;
         
                     // Nếu quái vật đạt đến đỉnh hoặc đáy, đảo ngược hướng di chuyển theo trục y
-                    if (newY <= 200) {
+                    if (newY <= 145) {
                         monster.directionY = 1;
-                    } else if (newY >= 880) {
+                    } else if (newY >= 935) {
                         monster.directionY = -1;
                     }
         
@@ -453,10 +453,10 @@ var Level3Scene = new Phaser.Class({
             this.player.setVelocity(0);
         }
          // gioi han di chuyen cua tau ngam
-        if (this.player.y < 200) {
-            this.player.y = 200;
-        } else if (this.player.y > 880) {
-            this.player.y = 880;
+        if (this.player.y < 140) {
+            this.player.y = 140;
+        } else if (this.player.y > 940) {
+            this.player.y = 940;
         }
         // Di chuyển background từ trái qua phải
         bgParallax1.tilePositionX -= 2;
