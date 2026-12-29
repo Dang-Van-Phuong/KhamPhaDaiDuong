@@ -6,71 +6,101 @@ var MenuScene = new Phaser.Class({
     },
 
     preload: function () {
-        this.load.image('anhnen', 'assets/anhnen.png');
+        this.load.image('menu_3d_bg', 'assets/menu_3d_bg.jpg');
     },
 
     create: function () {
-        this.bg = this.add.tileSprite(0, 0, 1920, 1080, 'anhnen').setOrigin(0, 0);
+        var cx = this.game.config.width / 2;
+        var cy = this.game.config.height / 2;
 
-        // 3D Ocean Atmosphere (volumetric god-rays + 3-depth parallax bubbles)
-        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 40 });
-
-        // 3D Extruded Title with gentle floating bob
-        var titleShadow = this.add.text(this.game.config.width / 2, 186, 'Khám Phá Đại Dương', {
-            fontSize: '112px',
-            fill: '#031d3d',
-            stroke: '#021226',
-            strokeThickness: 18,
-            fontFamily: '"Baloo 2", "Nunito", sans-serif',
-            fontStyle: 'bold'
-        }).setOrigin(0.5).setDepth(2).setAlpha(0.8);
-
-        var titleText = this.add.text(this.game.config.width / 2, 174, 'Khám Phá Đại Dương', {
-            fontSize: '112px',
-            fill: '#ffe066',
-            stroke: '#004e89',
-            strokeThickness: 14,
-            fontFamily: '"Baloo 2", "Nunito", sans-serif',
-            fontStyle: 'bold'
-        }).setOrigin(0.5).setDepth(2);
+        // Cinematic 3D Deep-Sea Expedition Background with subtle breathing camera motion
+        this.bg = this.add.image(cx, cy, 'menu_3d_bg').setOrigin(0.5);
+        var scaleX = this.game.config.width / this.bg.width;
+        var scaleY = this.game.config.height / this.bg.height;
+        var baseScale = Math.max(scaleX, scaleY) * 1.03;
+        this.bg.setScale(baseScale);
 
         this.tweens.add({
-            targets: [titleText, titleShadow],
-            y: '+=10',
-            duration: 1800,
+            targets: this.bg,
+            scaleX: baseScale * 1.025,
+            scaleY: baseScale * 1.025,
+            duration: 9000,
             yoyo: true,
             repeat: -1,
             ease: 'Sine.easeInOut'
         });
 
-        // 3D Glossy Menu Buttons
-        var startButton = VisualFX.create3DButton(this, this.game.config.width / 2, 395, 560, 102, 'Bắt đầu', {
-            fontSize: '56px',
-            baseColor: 0x0d6efd,
-            hoverColor: 0x228be6,
-            borderColor: 0xffe066
-        });
+        // Subtle rising underwater micro-bubbles (no harsh rays since the 3D background already has realistic volumetric light)
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 24, rayDepth: -1 });
 
-        var optionsButton = VisualFX.create3DButton(this, this.game.config.width / 2, 535, 560, 96, 'Cấp độ', {
-            fontSize: '52px'
-        });
+        // Metallic Expedition Emblem Title
+        var titleText = this.add.text(cx, 175, 'KHÁM PHÁ ĐẠI DƯƠNG', {
+            fontSize: '96px',
+            fill: '#f7e3b5',
+            stroke: '#031224',
+            strokeThickness: 10,
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
+            fontStyle: 'bold',
+            shadow: { offsetX: 0, offsetY: 8, color: '#010812', blur: 16, fill: true }
+        }).setOrigin(0.5).setDepth(2);
 
-        var quetionsButton = VisualFX.create3DButton(this, this.game.config.width / 2, 670, 560, 96, 'Ngân hàng câu hỏi', {
-            fontSize: '50px'
-        });
+        // Sleek brass expedition divider & subtitle
+        var divider = this.add.graphics().setDepth(2);
+        divider.lineStyle(2, 0xd9a84e, 0.75);
+        divider.lineBetween(cx - 260, 244, cx - 32, 244);
+        divider.lineBetween(cx + 32, 244, cx + 260, 244);
+        divider.fillStyle(0xf2c96b, 0.95);
+        divider.fillPoints([
+            { x: cx, y: 235 },
+            { x: cx + 10, y: 244 },
+            { x: cx, y: 253 },
+            { x: cx - 10, y: 244 }
+        ], true);
 
-        var guideButton = VisualFX.create3DButton(this, this.game.config.width / 2, 805, 560, 96, 'Hướng dẫn', {
-            fontSize: '52px'
-        });
-
-        // Teacher Login / Logout pill at top-right
-        var authButton = this.add.text(this.game.config.width - 50, 55, '', {
-            fontSize: '34px',
-            fill: '#ffe066',
+        this.add.text(cx, 282, 'HÀNH TRÌNH THÁM HIỂM ĐÁY BIỂN SÂU', {
+            fontSize: '26px',
+            fill: '#8cd9ff',
             fontFamily: '"Nunito", sans-serif',
             fontStyle: 'bold',
-            backgroundColor: '#003366',
-            padding: { x: 22, y: 12 }
+            letterSpacing: 4,
+            shadow: { offsetX: 0, offsetY: 2, color: '#010a14', blur: 6, fill: true }
+        }).setOrigin(0.5).setDepth(2);
+
+        this.tweens.add({
+            targets: titleText,
+            y: 181,
+            duration: 2400,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+
+        // 3D Expedition Console Menu Buttons
+        var startButton = VisualFX.create3DButton(this, cx, 425, 520, 94, 'Bắt đầu thám hiểm', {
+            fontSize: '46px',
+            primary: true
+        });
+
+        var optionsButton = VisualFX.create3DButton(this, cx, 555, 520, 88, 'Cấp độ', {
+            fontSize: '44px'
+        });
+
+        var quetionsButton = VisualFX.create3DButton(this, cx, 680, 520, 88, 'Ngân hàng câu hỏi', {
+            fontSize: '42px'
+        });
+
+        var guideButton = VisualFX.create3DButton(this, cx, 805, 520, 88, 'Hướng dẫn', {
+            fontSize: '44px'
+        });
+
+        // Teacher Login / Logout badge at top-right
+        var authButton = this.add.text(this.game.config.width - 48, 52, '', {
+            fontSize: '28px',
+            fill: '#f2c96b',
+            fontFamily: '"Nunito", sans-serif',
+            fontStyle: 'bold',
+            backgroundColor: '#071d33',
+            padding: { x: 20, y: 11 }
         }).setOrigin(1, 0.5).setDepth(3).setInteractive({ useHandCursor: true });
 
         var refreshStatus = function () {
@@ -78,10 +108,10 @@ var MenuScene = new Phaser.Class({
             var teacher = AuthManager.getCurrentTeacher();
             if (teacher) {
                 authButton.setText('GV: ' + teacher.displayName + '  |  Đăng xuất');
-                authButton.setStyle({ backgroundColor: '#1b6e3c', fill: '#ffffff' });
+                authButton.setStyle({ backgroundColor: '#134e32', fill: '#ffffff' });
             } else {
                 authButton.setText('Đăng nhập Giáo viên');
-                authButton.setStyle({ backgroundColor: '#003366', fill: '#ffe066' });
+                authButton.setStyle({ backgroundColor: '#071d33', fill: '#f2c96b' });
             }
         };
         refreshStatus();
@@ -118,9 +148,6 @@ var MenuScene = new Phaser.Class({
     },
 
     update: function () {
-        if (this.bg) {
-            this.bg.tilePositionX -= 2;
-        }
         if (this.oceanFX) {
             this.oceanFX.update(false);
         }

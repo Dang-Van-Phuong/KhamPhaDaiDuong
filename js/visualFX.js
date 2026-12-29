@@ -41,22 +41,30 @@
             c1.refresh();
         }
 
-        // 2. Volumetric underwater sun god-ray beam
+        // 2. Softly feathered volumetric underwater sun god-ray beam (no hard edges)
         if (!scene.textures.exists('fx_ray')) {
-            var c2 = scene.textures.createCanvas('fx_ray', 240, 900);
+            var c2 = scene.textures.createCanvas('fx_ray', 260, 880);
             var ctx2 = c2.getContext();
-            var rGrad = ctx2.createLinearGradient(120, 0, 120, 900);
-            rGrad.addColorStop(0, 'rgba(180, 242, 255, 0.28)');
-            rGrad.addColorStop(0.45, 'rgba(100, 210, 255, 0.11)');
-            rGrad.addColorStop(1, 'rgba(0, 120, 200, 0)');
-            ctx2.fillStyle = rGrad;
-            ctx2.beginPath();
-            ctx2.moveTo(85, 0);
-            ctx2.lineTo(155, 0);
-            ctx2.lineTo(240, 900);
-            ctx2.lineTo(0, 900);
-            ctx2.closePath();
-            ctx2.fill();
+            // Horizontal soft feather mask via multi-stop gradient
+            var hGrad = ctx2.createLinearGradient(0, 0, 260, 0);
+            hGrad.addColorStop(0.0, 'rgba(130, 225, 255, 0.0)');
+            hGrad.addColorStop(0.28, 'rgba(130, 225, 255, 0.08)');
+            hGrad.addColorStop(0.5, 'rgba(175, 240, 255, 0.22)');
+            hGrad.addColorStop(0.72, 'rgba(130, 225, 255, 0.08)');
+            hGrad.addColorStop(1.0, 'rgba(130, 225, 255, 0.0)');
+            ctx2.fillStyle = hGrad;
+            ctx2.fillRect(0, 0, 260, 880);
+
+            // Vertical fade-out from surface to deep water
+            ctx2.globalCompositeOperation = 'destination-in';
+            var vGrad = ctx2.createLinearGradient(0, 0, 0, 880);
+            vGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.0)');
+            vGrad.addColorStop(0.08, 'rgba(255, 255, 255, 0.85)');
+            vGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.35)');
+            vGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+            ctx2.fillStyle = vGrad;
+            ctx2.fillRect(0, 0, 260, 880);
+            ctx2.globalCompositeOperation = 'source-over';
             c2.refresh();
         }
 
@@ -64,11 +72,11 @@
         if (!scene.textures.exists('fx_headlight')) {
             var c3 = scene.textures.createCanvas('fx_headlight', 360, 180);
             var ctx3 = c3.getContext();
-            var hGrad = ctx3.createLinearGradient(0, 90, 360, 90);
-            hGrad.addColorStop(0, 'rgba(255, 248, 196, 0.42)');
-            hGrad.addColorStop(0.5, 'rgba(165, 238, 255, 0.16)');
-            hGrad.addColorStop(1, 'rgba(120, 220, 255, 0)');
-            ctx3.fillStyle = hGrad;
+            var lGrad = ctx3.createLinearGradient(0, 90, 360, 90);
+            lGrad.addColorStop(0, 'rgba(255, 248, 196, 0.36)');
+            lGrad.addColorStop(0.5, 'rgba(165, 238, 255, 0.14)');
+            lGrad.addColorStop(1, 'rgba(120, 220, 255, 0)');
+            ctx3.fillStyle = lGrad;
             ctx3.beginPath();
             ctx3.moveTo(0, 78);
             ctx3.lineTo(360, 5);
@@ -84,10 +92,10 @@
             var c4 = scene.textures.createCanvas('fx_depth_overlay', 64, 512);
             var ctx4 = c4.getContext();
             var dGrad = ctx4.createLinearGradient(0, 0, 0, 512);
-            dGrad.addColorStop(0, 'rgba(130, 235, 255, 0.16)');
+            dGrad.addColorStop(0, 'rgba(130, 235, 255, 0.10)');
             dGrad.addColorStop(0.25, 'rgba(0, 150, 220, 0.0)');
-            dGrad.addColorStop(0.75, 'rgba(2, 24, 62, 0.12)');
-            dGrad.addColorStop(1, 'rgba(1, 12, 36, 0.42)');
+            dGrad.addColorStop(0.75, 'rgba(2, 24, 62, 0.14)');
+            dGrad.addColorStop(1, 'rgba(1, 12, 36, 0.45)');
             ctx4.fillStyle = dGrad;
             ctx4.fillRect(0, 0, 64, 512);
             c4.refresh();
@@ -95,7 +103,7 @@
     }
 
     /**
-     * Adds 3D underwater lighting (god-rays + depth gradient + 3-layer parallax bubbles).
+     * Adds 3D underwater lighting (soft feathered god-rays + depth gradient + 3-layer parallax bubbles).
      * Returns an atmosphere controller with .update(paused) method.
      */
     function addOceanAtmosphere(scene, options) {
@@ -115,34 +123,34 @@
         depthImg.setDisplaySize(width, bottomY - topY);
         depthImg.setDepth(depthOverlayDepth);
 
-        // Volumetric swaying sun god-rays
+        // Soft volumetric swaying sun god-rays (strictly starting at topY so they never bleed into HUD)
         var rays = [];
-        var rayPositions = [260, 640, 1080, 1480, 1780];
+        var rayPositions = [320, 760, 1220, 1620];
         for (var r = 0; r < rayPositions.length; r++) {
-            var ray = scene.add.image(rayPositions[r], topY - 30, 'fx_ray');
+            var ray = scene.add.image(rayPositions[r], topY, 'fx_ray');
             ray.setOrigin(0.5, 0);
-            ray.setScale(1.1 + (r % 2) * 0.45, (bottomY - topY + 120) / 900);
-            ray.setAngle(-14 + (r % 3) * 4);
+            ray.setScale(1.25 + (r % 2) * 0.4, (bottomY - topY) / 880);
+            ray.setAngle(-10 + (r % 3) * 3);
             ray.setBlendMode(Phaser.BlendModes.ADD);
-            ray.setAlpha(0.32 + (r % 2) * 0.14);
+            ray.setAlpha(0.16 + (r % 2) * 0.08);
             ray.setDepth(rayDepth);
             ray._baseAngle = ray.angle;
-            ray._phase = r * 1.4;
+            ray._phase = r * 1.6;
             rays.push(ray);
         }
 
         // 3-depth parallax bubbles (far / mid / near)
         var bubbles = [];
-        var count = options.bubbleCount || 34;
+        var count = options.bubbleCount || 30;
         for (var i = 0; i < count; i++) {
             var layer = i % 3; // 0: far, 1: mid, 2: near
-            var scale = layer === 0 ? Phaser.Math.FloatBetween(0.22, 0.36)
-                : (layer === 1 ? Phaser.Math.FloatBetween(0.42, 0.65)
-                : Phaser.Math.FloatBetween(0.75, 1.15));
-            var alpha = layer === 0 ? 0.25 : (layer === 1 ? 0.42 : 0.55);
+            var scale = layer === 0 ? Phaser.Math.FloatBetween(0.18, 0.30)
+                : (layer === 1 ? Phaser.Math.FloatBetween(0.35, 0.55)
+                : Phaser.Math.FloatBetween(0.62, 0.92));
+            var alpha = layer === 0 ? 0.22 : (layer === 1 ? 0.36 : 0.48);
             var speedY = layer === 0 ? Phaser.Math.FloatBetween(0.45, 0.85)
-                : (layer === 1 ? Phaser.Math.FloatBetween(1.0, 1.6)
-                : Phaser.Math.FloatBetween(1.8, 2.8));
+                : (layer === 1 ? Phaser.Math.FloatBetween(1.0, 1.55)
+                : Phaser.Math.FloatBetween(1.7, 2.5));
 
             var b = scene.add.image(
                 Phaser.Math.Between(20, width - 20),
@@ -154,7 +162,7 @@
             b.setDepth(layer === 2 ? fgBubbleDepth : rayDepth);
             b._speedY = speedY;
             b._wobblePhase = Math.random() * Math.PI * 2;
-            b._wobbleAmp = layer === 0 ? 0.25 : (layer === 1 ? 0.45 : 0.75);
+            b._wobbleAmp = layer === 0 ? 0.22 : (layer === 1 ? 0.4 : 0.65);
             bubbles.push(b);
         }
 
@@ -163,12 +171,12 @@
         return {
             update: function (paused) {
                 if (paused) return;
-                tick += 0.015;
+                tick += 0.014;
                 for (var r = 0; r < rays.length; r++) {
                     var ray = rays[r];
                     if (ray && ray.active) {
-                        ray.angle = ray._baseAngle + Math.sin(tick + ray._phase) * 2.8;
-                        ray.alpha = 0.26 + (Math.sin(tick * 1.3 + ray._phase) * 0.5 + 0.5) * 0.22;
+                        ray.angle = ray._baseAngle + Math.sin(tick + ray._phase) * 2.0;
+                        ray.alpha = 0.12 + (Math.sin(tick * 1.1 + ray._phase) * 0.5 + 0.5) * 0.13;
                     }
                 }
                 for (var i = 0; i < bubbles.length; i++) {
@@ -321,49 +329,85 @@
     }
 
     /**
-     * Creates a glossy 3D beveled ocean button for MenuScene / LeverScene.
+     * Creates a 3D Deep-Sea Expedition beveled metallic console button (non-cartoon).
      */
     function create3DButton(scene, x, y, width, height, label, options) {
         options = options || {};
-        var fontSize = options.fontSize || '50px';
-        var baseColor = options.baseColor !== undefined ? options.baseColor : 0x0b4f8c;
-        var hoverColor = options.hoverColor !== undefined ? options.hoverColor : 0x1677c8;
-        var borderColor = options.borderColor !== undefined ? options.borderColor : 0x67d5ff;
-        var textColor = options.textColor || '#ffffff';
+        var fontSize = options.fontSize || '44px';
+        var isPrimary = !!options.primary;
+        var baseColor = options.baseColor !== undefined ? options.baseColor : (isPrimary ? 0x103c5c : 0x071d33);
+        var hoverColor = options.hoverColor !== undefined ? options.hoverColor : (isPrimary ? 0x17567f : 0x0e3354);
+        var borderColor = options.borderColor !== undefined ? options.borderColor : (isPrimary ? 0xe5b95c : 0x4aa3c8);
+        var textColor = options.textColor || (isPrimary ? '#ffdf8e' : '#e6f4ff');
 
         var container = scene.add.container(x, y).setDepth(2);
         var g = scene.add.graphics();
+
+        function makeChamferPoints(w, h, cut, dy) {
+            var hw = w / 2;
+            var hh = h / 2;
+            return [
+                { x: -hw + cut, y: -hh + dy },
+                { x: hw - cut,  y: -hh + dy },
+                { x: hw,        y: -hh + cut + dy },
+                { x: hw,        y: hh - cut + dy },
+                { x: hw - cut,  y: hh + dy },
+                { x: -hw + cut, y: hh + dy },
+                { x: -hw,       y: hh - cut + dy },
+                { x: -hw,       y: -hh + cut + dy }
+            ];
+        }
 
         function draw(isHover) {
             g.clear();
             var w = width;
             var h = height;
-            var r = 22;
-            // Deep 3D drop shadow
-            g.fillStyle(0x021226, 0.65);
-            g.fillRoundedRect(-w / 2, -h / 2 + 10, w, h, r);
-            // 3D bottom extrusion ledge
-            g.fillStyle(0x062c54, 1);
-            g.fillRoundedRect(-w / 2, -h / 2 + 5, w, h, r);
-            // Main body
-            g.fillStyle(isHover ? hoverColor : baseColor, 0.96);
-            g.fillRoundedRect(-w / 2, -h / 2, w, h, r);
-            // Glossy top glass reflection
-            g.fillStyle(0xffffff, isHover ? 0.24 : 0.16);
-            g.fillRoundedRect(-w / 2 + 8, -h / 2 + 6, w - 16, h * 0.42, r - 6);
-            // Neon rim border
-            g.lineStyle(4, isHover ? 0xffe066 : borderColor, 1);
-            g.strokeRoundedRect(-w / 2, -h / 2, w, h, r);
+            var cut = 18;
+
+            // Deep ambient 3D shadow
+            g.fillStyle(0x010913, 0.72);
+            g.fillPoints(makeChamferPoints(w, h, cut, 9), true);
+
+            // 3D beveled steel base ledge
+            g.fillStyle(0x031120, 0.96);
+            g.fillPoints(makeChamferPoints(w, h, cut, 4), true);
+
+            // Main brushed titanium plate
+            g.fillStyle(isHover ? hoverColor : baseColor, isHover ? 0.93 : 0.84);
+            g.fillPoints(makeChamferPoints(w, h, cut, 0), true);
+
+            // Subtle upper metallic sheen (thin, realistic, not cartoon)
+            g.fillStyle(0x8cd9ff, isHover ? 0.14 : 0.07);
+            g.fillRect(-w / 2 + cut, -h / 2 + 3, w - cut * 2, h * 0.28);
+
+            // Inner recessed frame line
+            g.lineStyle(1.5, 0x7dd3fc, isHover ? 0.4 : 0.18);
+            g.strokePoints(makeChamferPoints(w - 14, h - 12, cut - 4, 0), true);
+
+            // Outer brushed brass / sonar-teal metallic rim
+            var rim = isHover ? 0xf2c96b : borderColor;
+            g.lineStyle(isHover ? 3.5 : 2.5, rim, isHover ? 1 : 0.88);
+            g.strokePoints(makeChamferPoints(w, h, cut, 0), true);
+
+            // Subtle side expedition brackets & rivets
+            var rivetColor = isHover ? 0xffdf8e : borderColor;
+            g.fillStyle(rivetColor, isHover ? 0.95 : 0.65);
+            g.fillCircle(-w / 2 + 24, 0, 4);
+            g.fillCircle(w / 2 - 24, 0, 4);
+            if (isHover || isPrimary) {
+                g.fillStyle(0xf2c96b, isHover ? 0.95 : 0.6);
+                g.fillRect(-w / 2 + 6, -h * 0.22, 4, h * 0.44);
+                g.fillRect(w / 2 - 10, -h * 0.22, 4, h * 0.44);
+            }
         }
         draw(false);
 
-        var txt = scene.add.text(0, -1, label, {
+        var txt = scene.add.text(0, 0, label, {
             fontSize: fontSize,
             fill: textColor,
-            stroke: '#031c38',
-            strokeThickness: 6,
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
-            fontStyle: 'bold'
+            fontStyle: 'bold',
+            shadow: { offsetX: 0, offsetY: 3, color: '#010a14', blur: 6, fill: true }
         }).setOrigin(0.5);
 
         container.add([g, txt]);
@@ -372,8 +416,8 @@
 
         container.on('pointerover', function () {
             draw(true);
-            txt.setStyle({ fill: '#ffe066' });
-            scene.tweens.add({ targets: container, scaleX: 1.05, scaleY: 1.05, duration: 120, ease: 'Back.easeOut' });
+            txt.setStyle({ fill: '#ffdf8e' });
+            scene.tweens.add({ targets: container, scaleX: 1.035, scaleY: 1.035, duration: 120, ease: 'Sine.easeOut' });
         });
         container.on('pointerout', function () {
             draw(false);
@@ -381,10 +425,10 @@
             scene.tweens.add({ targets: container, scaleX: 1, scaleY: 1, duration: 120, ease: 'Sine.easeOut' });
         });
         container.on('pointerdown', function () {
-            container.setScale(0.97);
+            container.setScale(0.98);
         });
         container.on('pointerup', function () {
-            container.setScale(1.04);
+            container.setScale(1.03);
         });
 
         return container;
