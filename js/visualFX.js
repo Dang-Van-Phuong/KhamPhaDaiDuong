@@ -202,24 +202,24 @@
         var height = scene.game.config.height;
         var g = scene.add.graphics().setDepth(0);
 
-        // Top bar subtle 3D glossy top highlight + glowing cyan bottom rim
-        g.fillStyle(0x04152b, 0.48);
+        // Top bar subtle 3D metallic sheen + brushed brass bottom rim
+        g.fillStyle(0x04152b, 0.52);
         g.fillRect(0, 0, width, 100);
-        g.fillStyle(0x74c0fc, 0.2);
+        g.fillStyle(0xf7e3b5, 0.16);
         g.fillRect(0, 0, width, 4);
-        g.fillStyle(0x38bdf8, 0.85);
+        g.fillStyle(0xd9a84e, 0.9);
         g.fillRect(0, 97, width, 3);
-        g.fillStyle(0x000000, 0.35);
+        g.fillStyle(0x000000, 0.38);
         g.fillRect(0, 100, width, 10);
 
-        // Bottom bar glowing cyan top rim + deep metallic bevel
-        g.fillStyle(0x04152b, 0.48);
+        // Bottom bar brushed brass top rim + deep metallic bevel
+        g.fillStyle(0x04152b, 0.52);
         g.fillRect(0, height - 100, width, 100);
-        g.fillStyle(0x000000, 0.35);
+        g.fillStyle(0x000000, 0.38);
         g.fillRect(0, height - 110, width, 10);
-        g.fillStyle(0x38bdf8, 0.85);
+        g.fillStyle(0xd9a84e, 0.9);
         g.fillRect(0, height - 100, width, 3);
-        g.fillStyle(0x74c0fc, 0.16);
+        g.fillStyle(0xf7e3b5, 0.14);
         g.fillRect(0, height - 4, width, 4);
     }
 

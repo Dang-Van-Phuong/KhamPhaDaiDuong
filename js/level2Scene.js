@@ -85,11 +85,7 @@ var Level2Scene = new Phaser.Class({
         // thoi gian
        // Thay đổi trong hàm create
         this.timer = Math.max(30, this.targetQuestions * 8);
-        this.timerText = this.add.text(config.width / 2 + 70, config.height - 50, this.timer, {
-        fontSize: '40px',
-        fill: '#ffffff',
-        fontFamily: '"Nunito", sans-serif'
-        }).setOrigin(0.5, 0.5).setScale(1.5);
+        this.timerText = this.add.text(config.width / 2 + 70, config.height - 50, this.timer, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' }).setOrigin(0.5, 0.5).setScale(1.5);
         // Thay đổi trong hàm create
         this.timeImage = this.add.image(config.width / 2, config.height - 92, 'thoigian').setOrigin(0.5, 0).setScale(1.5);
         this.countdownEvent = this.time.addEvent({
@@ -129,14 +125,10 @@ var Level2Scene = new Phaser.Class({
             loop: true
         });
          // bien cap do
-         var levelText = this.add.text(50, 18, 'Cấp độ: 2', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+         var levelText = this.add.text(50, 18, 'Cấp độ: 2', { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' });
          levelText.setDepth(1);
          // bien diem
-         this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
-             fontSize: '55px',
-             fill: '#ffffff',
-             fontFamily: '"Nunito", sans-serif'
-         });
+         this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' });
          this.ScoreText.setDepth(1);
 
          // quai vat lever2
@@ -347,7 +339,7 @@ var Level2Scene = new Phaser.Class({
         } else {
             // Nếu timer lớn hơn 5, đặt lại màu về trạng thái ban đầu
             this.timerText.setStyle({
-                fill: '#ffffff'
+                fill: '#f7e3b5'
             });
         }
             // Di chuyển

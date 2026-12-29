@@ -83,41 +83,29 @@ var HuongDanLevel4 = new Phaser.Class({
         
         // bien thoi gian
         this.oxi = 2000;
-        this.oxiText = this.add.text(150, config.height - 84, this.oxi, {
-            fontSize: '46px',
-            fill: '#ffffff',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif',
-        }),
+        this.oxiText = this.add.text(150, config.height - 84, this.oxi, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' }),
         // bien thoi gian
         this.thoigian = 10;
         this.thoigianText = this.add.text(950, config.height - 84, this.thoigian, {
             fontSize: '46px',
-            fill: '#ffffff',
+            fill: '#f7e3b5',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
          // bien cap do
-         var levelText = this.add.text(50, 18, 'Cấp độ: 4', { fontSize: '46px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+         var levelText = this.add.text(50, 18, 'Cấp độ: 4', { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' });
          levelText.setDepth(1);
 
         //  this.nguloi = 20; // ngu loi ban dau
-        //  this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, {
-        //      fontSize: '46px',
-        //      fill: '#ffffff',
-        //      fontFamily: '"Baloo 2", "Nunito", sans-serif',
-        //  }).setDepth(1);
+        //  this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' }).setDepth(1);
          // bien diem
          this.ScoreCount = 0,
-         this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
-             fontSize: '46px',
-             fill: '#ffffff',
-             fontFamily: '"Nunito", sans-serif'
-         });
+         this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' });
          this.ScoreText.setDepth(1);
 
          this.nguloi = 18,
          this.ScoreText = this.add.text(1740, 925, this.nguloi, {
              fontSize: '46px',
-             fill: '#ffffff',
+             fill: '#f7e3b5',
              fontFamily: '"Nunito", sans-serif'
          });
          this.ScoreText.setDepth(1);

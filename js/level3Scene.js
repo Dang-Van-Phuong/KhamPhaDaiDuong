@@ -131,11 +131,7 @@ var Level3Scene = new Phaser.Class({
 
         // bien oxi
         this.oxi = 3000;
-        this.oxiText = this.add.text(670, config.height - 84, this.oxi, {
-            fontSize: '55px',
-            fill: '#ffffff',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif',
-        }).setDepth(1);
+        this.oxiText = this.add.text(670, config.height - 84, this.oxi, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' }).setDepth(1);
             // dem nguoc oxi
         this.countdownEvent = this.time.addEvent({
             delay: 30,
@@ -152,23 +148,15 @@ var Level3Scene = new Phaser.Class({
             loop: true,
         });
         // bien cap do
-        var levelText = this.add.text(50, 18, 'Cấp độ: 3', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+        var levelText = this.add.text(50, 18, 'Cấp độ: 3', { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' });
         levelText.setDepth(1);
         // bien diem
-        this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
-            fontSize: '55px',
-            fill: '#ffffff',
-            fontFamily: '"Nunito", sans-serif'
-        });
+        this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' });
         this.ScoreText.setDepth(1);
 
          // nhan phim space thì diem duoc cong
          this.nguloi = 20; // ngu loi ban dau
-        this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, {
-            fontSize: '55px',
-            fill: '#ffffff',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif',
-        }).setDepth(1);
+        this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' }).setDepth(1);
         this.bombs = this.physics.add.group();
         this.lastBombTime = 0; // thoi diem cuoi khi ban bom ngu loi
         this.bombDelay = 1000; // khoang thoi gian giua cac lan ban
