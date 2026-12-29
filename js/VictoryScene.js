@@ -6,7 +6,7 @@ var Victoryscene = new Phaser.Class({
     },
 
     init: function (data) {
-        this.nextScene = data.nextScene;
+        this.nextScene = (data && data.nextScene) ? data.nextScene : 'MenuScene';
     },
 
     preload: function () {
@@ -14,59 +14,67 @@ var Victoryscene = new Phaser.Class({
     },
 
     create: function () {
-        console.log('Đã vào Victory scene');
+        var cx = this.game.config.width / 2;
+        var cy = this.game.config.height / 2;
+
         this.cameras.main.fadeIn(500, 0, 0, 0);
-    
-        // Hiển thị hình ảnh
-        let image = this.add.image(this.cameras.main.width / 2, this.cameras.main.height / 2, 'victory');
-        let scaleX = this.cameras.main.width / image.width;
-        let scaleY = this.cameras.main.height / image.height;
-        let scale = Math.max(scaleX, scaleY);
-        image.setScale(scale).setScrollFactor(0);
 
-        this.createMenuButton("Cấp độ tiếp theo", this.doNextLevel, this.game.config.width / 2, 600);
-        this.buttonMainMenu = this.createMenuButton("Trở về trang chính", this.doMainMenu, this.game.config.width / 2, 700);
-        this.buttonMainMenu.setInteractive();
-        
-        // Gán khoảng cách giữa các dòng button
-       
+        // Hình nền Victory 3D sắc nét
+        var image = this.add.image(cx, cy, 'victory');
+        var scaleX = this.game.config.width / image.width;
+        var scaleY = this.game.config.height / image.height;
+        image.setScale(Math.max(scaleX, scaleY)).setScrollFactor(0);
+
+        // Bong bóng nổi nhẹ tăng chiều sâu 3D
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 24, rayDepth: -1 });
+
+        var isFinalWin = !this.nextScene || this.nextScene === 'MenuScene';
+
+        if (isFinalWin) {
+            this.add.text(cx, 665, 'Chúc mừng! Bạn đã chinh phục toàn bộ đại dương!', {
+                fontSize: '42px',
+                fill: '#f7e3b5',
+                fontFamily: '"Baloo 2", "Nunito", sans-serif',
+                fontStyle: 'bold',
+                shadow: { offsetX: 0, offsetY: 4, color: '#010812', blur: 10, fill: true }
+            }).setOrigin(0.5).setDepth(2);
+
+            var homeBtnOnly = VisualFX.create3DButton(this, cx, 790, 480, 96, 'Trở về trang chính', {
+                fontSize: '44px',
+                primary: true
+            });
+            homeBtnOnly.on('pointerup', this.doMainMenu, this);
+        } else {
+            var nextBtn = VisualFX.create3DButton(this, cx, 715, 480, 94, 'Cấp độ tiếp theo →', {
+                fontSize: '44px',
+                primary: true
+            });
+            nextBtn.on('pointerup', this.doNextLevel, this);
+
+            var homeBtn = VisualFX.create3DButton(this, cx, 845, 480, 88, 'Trở về trang chính', {
+                fontSize: '42px'
+            });
+            homeBtn.on('pointerup', this.doMainMenu, this);
+        }
     },
-    createMenuButton: function (text, callback, x, y) {
-        var button = this.add.text(x, y, text, {
-            fontSize: '50px',
-            fill: '#fff',
-            fontFamily: '"Baloo 2", "Nunito", sans-serif'
-        });
-        
-        // Tăng khoảng cách giữa các dòng button
-        var verticalSpacing = 50;
-        y += verticalSpacing;
-    
-        button.setOrigin(0.5);
-        button.setInteractive();
-        button.on('pointerdown', callback, this);
-        return button;
-    },
+
     doNextLevel: function () {
-      //  this.buttonNextLevel.disableInteractive();
-       // this.victoryMusic.stop();
-      //  this.buttonSound.play();
-      //console.log("Next Scene:", this.nextScene); // Kiểm tra giá trị của nextScene
-
-        this.cameras.main.fadeOut(500, 0, 0, 0);
-        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, (cam, effect) => {
-            this.scene.start(this.nextScene)
+        this.cameras.main.fadeOut(450, 0, 0, 0);
+        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+            this.scene.start(this.nextScene);
         });
     },
 
     doMainMenu: function () {
-       // this.buttonMainMenu.disableInteractive();
-     //   this.victoryMusic.stop();
-      //  this.buttonSound.play();
-        this.cameras.main.fadeOut(500, 0, 0, 0);
-        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, (cam, effect) => {
+        this.cameras.main.fadeOut(450, 0, 0, 0);
+        this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
             this.scene.start('MenuScene');
-
         });
+    },
+
+    update: function () {
+        if (this.oceanFX) {
+            this.oceanFX.update(false);
+        }
     }
 });
