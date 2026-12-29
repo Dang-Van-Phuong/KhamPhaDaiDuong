@@ -41,12 +41,6 @@ var Level4Scene = new Phaser.Class({
        this.targetQuestions = this.questionSession.targetCount;
        var levelText = this.add.text(50, 95, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
        levelText.setDepth(1);
-       this.questionProgressText = this.add.text(560, 100, 'Câu hỏi: 0 / ' + this.targetQuestions, {
-           fontSize: '50px',
-           fill: '#ffe066',
-           fontFamily: '"Nunito", sans-serif',
-           fontStyle: 'bold'
-       }).setDepth(1);
         // bien diem
         this.ScoreCount = 0;
         this.ScoreText = this.add.text(1320, 100, 'Điểm: ' + this.ScoreCount, {
@@ -240,7 +234,6 @@ var Level4Scene = new Phaser.Class({
 
                 this.die = Math.max(0, status.targetCount - status.answeredCorrect);
                 this.dieText.setText(this.die);
-                this.questionProgressText.setText('Câu hỏi: ' + status.answeredCorrect + ' / ' + status.targetCount);
 
                 this.dieText.setColor('#ff0000');
                 this.time.delayedCall(1000, function () {

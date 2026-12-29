@@ -67,13 +67,7 @@ var Level1Scene = new Phaser.Class({
         this.add.image(700, config.height - 120, 'oxi').setScale(1.4);
         this.add.image(config.width / 2 + 175, config.height - 125, 'nguloi').setScale(1.4);
         this.add.image(175, config.height - 125, 'CoHoi', 'threeLives').setScale(1.1);
-        this.diverIcon = this.add.image(config.width - 250, config.height - 125, 'Nguoinhienlieu', 'zeroDivers').setScale(1.4);
-        this.questionProgressText = this.add.text(560, 100, 'Câu hỏi: 0 / ' + this.targetQuestions, {
-            fontSize: '50px',
-            fill: '#ffe066',
-            fontFamily: '"Nunito", sans-serif',
-            fontStyle: 'bold'
-        }).setDepth(1);
+        this.diverTracker = QuestionManager.createDiverTracker(this, this.targetQuestions);
 
         // animation
         this.anims.create({
@@ -271,8 +265,7 @@ var Level1Scene = new Phaser.Class({
 
             if (isCorrect) {
                 this.congDiem();
-                this.questionProgressText.setText('Câu hỏi: ' + status.answeredCorrect + ' / ' + status.targetCount);
-                this.diverIcon.setFrame(QuestionManager.getDiverFrame(status.answeredCorrect, status.targetCount));
+                this.diverTracker.update(status.answeredCorrect);
             }
 
             if (status.completed) {

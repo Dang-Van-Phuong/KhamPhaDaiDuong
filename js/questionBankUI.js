@@ -41,8 +41,8 @@
             '  </div>',
             '  <div id="tholan-share-box" class="tholan-share-box" style="display:none;"></div>',
             '  <div class="tholan-tabs">',
-            '    <button type="button" class="tholan-tab is-active" data-tab="settings">Cài đặt số câu mỗi màn</button>',
-            '    <button type="button" class="tholan-tab" data-tab="import">Nhập từ file</button>',
+            '    <button type="button" class="tholan-tab is-active" data-tab="settings">Số thợ lặn mỗi màn</button>',
+            '    <button type="button" class="tholan-tab" data-tab="import">Nhập câu hỏi từ file</button>',
             '    <button type="button" class="tholan-tab" data-tab="list">Danh sách câu hỏi (<span id="tholan-q-count-badge">0</span>)</button>',
             '  </div>',
             '  <div class="tholan-bank-body">',
@@ -175,7 +175,7 @@
                 '    <button type="button" class="tholan-step-btn" data-lvl="' + lvl + '" data-delta="-1">−</button>',
                 '    <input type="number" min="1" max="100" class="tholan-level-input" data-lvl="' + lvl + '" value="' + counts[lvl] + '" />',
                 '    <button type="button" class="tholan-step-btn" data-lvl="' + lvl + '" data-delta="1">+</button>',
-                '    <span class="tholan-unit">câu</span>',
+                '    <span class="tholan-unit">' + (lvl === 4 ? 'mục tiêu' : 'thợ lặn') + '</span>',
                 '  </div>',
                 '</div>'
             ].join('');
@@ -183,18 +183,18 @@
 
         pane.innerHTML = [
             '<div class="tholan-quick-bar">',
-            '  <span>Đặt nhanh cho cả 5 màn:</span>',
+            '  <span>Đặt nhanh số thợ lặn cần rước (mỗi thợ lặn = 1 câu hỏi đúng):</span>',
             '  <div class="tholan-quick-btns">',
-            '    <button type="button" class="tholan-chip" data-all="3">3 câu</button>',
-            '    <button type="button" class="tholan-chip" data-all="5">5 câu</button>',
-            '    <button type="button" class="tholan-chip" data-all="8">8 câu</button>',
-            '    <button type="button" class="tholan-chip" data-all="10">10 câu</button>',
+            '    <button type="button" class="tholan-chip" data-all="3">3 thợ lặn</button>',
+            '    <button type="button" class="tholan-chip" data-all="5">5 thợ lặn</button>',
+            '    <button type="button" class="tholan-chip" data-all="8">8 thợ lặn</button>',
+            '    <button type="button" class="tholan-chip" data-all="10">10 thợ lặn</button>',
             '  </div>',
             '</div>',
             '<div class="tholan-level-list">' + rowsHtml + '</div>',
             '<div class="tholan-action-row">',
-            '  <button type="button" class="tholan-btn tholan-btn-primary" id="tholan-save-settings">Lưu cài đặt số câu</button>',
-            '  <button type="button" class="tholan-btn tholan-btn-ghost" id="tholan-reset-settings">Mặc định (5 câu / màn)</button>',
+            '  <button type="button" class="tholan-btn tholan-btn-primary" id="tholan-save-settings">Lưu cài đặt số thợ lặn</button>',
+            '  <button type="button" class="tholan-btn tholan-btn-ghost" id="tholan-reset-settings">Mặc định (5 thợ lặn / màn)</button>',
             '</div>'
         ].join('');
 

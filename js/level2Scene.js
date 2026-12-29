@@ -40,7 +40,6 @@ var Level2Scene = new Phaser.Class({
        this.cameras.main.fadeIn(500, 0, 0, 0);
 
        this.add.image(175, config.height - 125, 'CoHoi', 'threeLives').setScale(1.1);
-       this.diverIcon = this.add.image(config.width - 250, config.height - 125, 'Nguoinhienlieu', 'zeroDivers').setScale(1.4);
 
          // cac bien
          this.ScoreCount = 0;
@@ -51,12 +50,7 @@ var Level2Scene = new Phaser.Class({
          this.isMoving = true;
          this.questionSession = QuestionManager.createLevelSession(2);
          this.targetQuestions = this.questionSession.targetCount;
-         this.questionProgressText = this.add.text(560, 100, 'Câu hỏi: 0 / ' + this.targetQuestions, {
-             fontSize: '50px',
-             fill: '#ffe066',
-             fontFamily: '"Nunito", sans-serif',
-             fontStyle: 'bold'
-         }).setDepth(1);
+         this.diverTracker = QuestionManager.createDiverTracker(this, this.targetQuestions);
 
         // animation
         this.anims.create({
@@ -187,8 +181,7 @@ var Level2Scene = new Phaser.Class({
                             this.timerText.setText(this.timer);
                         }
                     }, [], this);
-                    this.questionProgressText.setText('Câu hỏi: ' + status.answeredCorrect + ' / ' + status.targetCount);
-                    this.diverIcon.setFrame(QuestionManager.getDiverFrame(status.answeredCorrect, status.targetCount));
+                    this.diverTracker.update(status.answeredCorrect);
                 }
 
                 if (status.completed) {

@@ -864,6 +864,66 @@
         return 'fourDivers';
     }
 
+    // ---- Dynamic Diver HUD Tracker (uses exact 64x64 diver art from Nguoinhienlieu) ----
+    function createDiverTracker(scene, totalCount) {
+        totalCount = Math.max(1, parseInt(totalCount, 10) || 5);
+        var tex = scene.textures.get('Nguoinhienlieu');
+        if (tex) {
+            if (!tex.has('singleDiverSaved')) {
+                tex.add('singleDiverSaved', 0, 0, 0, 64, 64);
+            }
+            if (!tex.has('singleDiverEmpty')) {
+                tex.add('singleDiverEmpty', 0, 0, 320, 64, 64);
+            }
+        }
+
+        var y = scene.game.config.height - 125;
+        var rightEdge = scene.game.config.width - 55;
+        var icons = [];
+        var countText = null;
+
+        if (totalCount <= 10) {
+            // Fit neatly inside the right side of the bottom bar (max ~540px wide)
+            var scale = totalCount <= 5 ? 1.4 : (totalCount <= 7 ? 1.15 : 0.95);
+            var step = Math.round(64 * scale * 0.96);
+            var totalWidth = (totalCount - 1) * step;
+            var startX = rightEdge - totalWidth - Math.round(32 * scale);
+
+            for (var i = 0; i < totalCount; i++) {
+                var img = scene.add.image(startX + i * step, y, 'Nguoinhienlieu', 'singleDiverEmpty')
+                    .setScale(scale)
+                    .setDepth(2);
+                icons.push(img);
+            }
+        } else {
+            // For > 10 divers, show 1 colored diver icon + clean numeric progress
+            scene.add.image(rightEdge - 210, y, 'Nguoinhienlieu', 'singleDiverSaved')
+                .setScale(1.35)
+                .setDepth(2);
+            countText = scene.add.text(rightEdge - 145, y, '0 / ' + totalCount, {
+                fontSize: '52px',
+                fill: '#ffffff',
+                fontFamily: '"Baloo 2", "Nunito", sans-serif',
+                fontStyle: 'bold'
+            }).setOrigin(0, 0.5).setDepth(2);
+        }
+
+        return {
+            update: function (savedCount) {
+                var clamped = Math.max(0, Math.min(totalCount, savedCount));
+                if (icons.length > 0) {
+                    for (var i = 0; i < icons.length; i++) {
+                        if (icons[i] && icons[i].active) {
+                            icons[i].setFrame(i < clamped ? 'singleDiverSaved' : 'singleDiverEmpty');
+                        }
+                    }
+                } else if (countText && countText.active) {
+                    countText.setText(clamped + ' / ' + totalCount);
+                }
+            }
+        };
+    }
+
     global.QuestionManager = {
         getQuestions: loadQuestions,
         saveQuestions: saveQuestions,
@@ -899,6 +959,7 @@
         downloadTemplate: downloadTemplate,
         showQuestionModal: showQuestionModal,
         forceCloseQuestionModal: forceCloseQuestionModal,
-        getDiverFrame: getDiverFrame
+        getDiverFrame: getDiverFrame,
+        createDiverTracker: createDiverTracker
     };
 })(window);
