@@ -6,18 +6,15 @@ var LeverScene = new Phaser.Class({
     },
 
     preload: function () {
-        this.load.image('menu_3d_bg', 'assets/menu_3d_bg.jpg');
+        this.load.image('anhnen', 'assets/anhnen.png');
     },
 
     create: function () {
         var cx = this.game.config.width / 2;
-        var cy = this.game.config.height / 2;
 
-        var bg = this.add.image(cx, cy, 'menu_3d_bg').setOrigin(0.5);
-        var baseScale = Math.max(this.game.config.width / bg.width, this.game.config.height / bg.height) * 1.03;
-        bg.setScale(baseScale);
-
-        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 22, rayDepth: -1 });
+        // Giữ nguyên nền đại dương cuộn gốc của game
+        this.bgParallax1 = this.add.tileSprite(1920 / 2, 1080 / 2, this.game.config.width, this.game.config.height, 'anhnen');
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 24 });
 
         // Nút quay lại 3D theo concept thám hiểm (góc trên trái)
         var backBtn = VisualFX.create3DButton(this, 185, 78, 250, 74, '← Quay lại', {
@@ -30,8 +27,8 @@ var LeverScene = new Phaser.Class({
         }, this);
 
         // Tiêu đề chọn cấp độ phong cách thám hiểm 3D
-        this.add.text(cx, 150, 'CHỌN CẤP ĐỘ THÁM HIỂM', {
-            fontSize: '74px',
+        this.add.text(cx, 150, 'CHỌN CẤP ĐỘ', {
+            fontSize: '78px',
             fill: '#f7e3b5',
             stroke: '#031224',
             strokeThickness: 8,
@@ -60,6 +57,7 @@ var LeverScene = new Phaser.Class({
     },
 
     update: function () {
+        this.bgParallax1.tilePositionX -= 2;
         if (this.oceanFX) {
             this.oceanFX.update(false);
         }

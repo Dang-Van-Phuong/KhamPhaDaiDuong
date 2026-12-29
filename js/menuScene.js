@@ -6,34 +6,19 @@ var MenuScene = new Phaser.Class({
     },
 
     preload: function () {
-        this.load.image('menu_3d_bg', 'assets/menu_3d_bg.jpg');
+        this.load.image('anhnen', 'assets/anhnen.png');
     },
 
     create: function () {
         var cx = this.game.config.width / 2;
-        var cy = this.game.config.height / 2;
 
-        // Cinematic 3D Deep-Sea Expedition Background with subtle breathing camera motion
-        this.bg = this.add.image(cx, cy, 'menu_3d_bg').setOrigin(0.5);
-        var scaleX = this.game.config.width / this.bg.width;
-        var scaleY = this.game.config.height / this.bg.height;
-        var baseScale = Math.max(scaleX, scaleY) * 1.03;
-        this.bg.setScale(baseScale);
+        // Giữ nguyên hình nền đại dương cuộn gốc của game
+        this.bg = this.add.tileSprite(0, 0, 1920, 1080, 'anhnen').setOrigin(0, 0);
 
-        this.tweens.add({
-            targets: this.bg,
-            scaleX: baseScale * 1.025,
-            scaleY: baseScale * 1.025,
-            duration: 9000,
-            yoyo: true,
-            repeat: -1,
-            ease: 'Sine.easeInOut'
-        });
+        // Hiệu ứng chiều sâu nhẹ (bong bóng nổi 3 tầng + lớp tối chiều sâu)
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 28 });
 
-        // Subtle rising underwater micro-bubbles (no harsh rays since the 3D background already has realistic volumetric light)
-        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 24, rayDepth: -1 });
-
-        // Metallic Expedition Emblem Title
+        // Tiêu đề phong cách 3D thám hiểm (kim loại vàng đồng, không hoạt hình)
         var titleText = this.add.text(cx, 175, 'KHÁM PHÁ ĐẠI DƯƠNG', {
             fontSize: '96px',
             fill: '#f7e3b5',
@@ -44,9 +29,9 @@ var MenuScene = new Phaser.Class({
             shadow: { offsetX: 0, offsetY: 8, color: '#010812', blur: 16, fill: true }
         }).setOrigin(0.5).setDepth(2);
 
-        // Sleek brass expedition divider & subtitle
+        // Đường kẻ đồng thau thám hiểm & phụ đề
         var divider = this.add.graphics().setDepth(2);
-        divider.lineStyle(2, 0xd9a84e, 0.75);
+        divider.lineStyle(2, 0xd9a84e, 0.8);
         divider.lineBetween(cx - 260, 244, cx - 32, 244);
         divider.lineBetween(cx + 32, 244, cx + 260, 244);
         divider.fillStyle(0xf2c96b, 0.95);
@@ -75,25 +60,25 @@ var MenuScene = new Phaser.Class({
             ease: 'Sine.easeInOut'
         });
 
-        // 3D Expedition Console Menu Buttons
-        var startButton = VisualFX.create3DButton(this, cx, 425, 520, 94, 'Bắt đầu thám hiểm', {
-            fontSize: '46px',
+        // 4 nút bấm bảng kim loại vát góc 3D thám hiểm
+        var startButton = VisualFX.create3DButton(this, cx, 425, 520, 94, 'Bắt đầu', {
+            fontSize: '48px',
             primary: true
         });
 
         var optionsButton = VisualFX.create3DButton(this, cx, 555, 520, 88, 'Cấp độ', {
-            fontSize: '44px'
+            fontSize: '46px'
         });
 
         var quetionsButton = VisualFX.create3DButton(this, cx, 680, 520, 88, 'Ngân hàng câu hỏi', {
-            fontSize: '42px'
-        });
-
-        var guideButton = VisualFX.create3DButton(this, cx, 805, 520, 88, 'Hướng dẫn', {
             fontSize: '44px'
         });
 
-        // Teacher Login / Logout badge at top-right
+        var guideButton = VisualFX.create3DButton(this, cx, 805, 520, 88, 'Hướng dẫn', {
+            fontSize: '46px'
+        });
+
+        // Nút Đăng nhập / Đăng xuất Giáo viên góc trên phải
         var authButton = this.add.text(this.game.config.width - 48, 52, '', {
             fontSize: '28px',
             fill: '#f2c96b',
@@ -148,6 +133,9 @@ var MenuScene = new Phaser.Class({
     },
 
     update: function () {
+        if (this.bg) {
+            this.bg.tilePositionX -= 2;
+        }
         if (this.oceanFX) {
             this.oceanFX.update(false);
         }
