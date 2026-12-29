@@ -11,31 +11,31 @@
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-    <script src="js/visualFX.js?v=18"></script>
-    <script src="js/authManager.js?v=18"></script>
-    <script src="js/questionManager.js?v=18"></script>
-    <script src="js/authUI.js?v=18"></script>
-    <script src="js/questionBankUI.js?v=18"></script>
+    <script src="js/visualFX.js?v=19"></script>
+    <script src="js/authManager.js?v=19"></script>
+    <script src="js/questionManager.js?v=19"></script>
+    <script src="js/authUI.js?v=19"></script>
+    <script src="js/questionBankUI.js?v=19"></script>
 
-    <script src="js/menuScene.js?v=18"></script>
-    <script src="js/loadgame.js?v=18"></script>
-    <script src="js/levelScene.js?v=18"></script>
-    <script src="js/guideScene.js?v=18"></script>
-    <script src="js/VictoryScene.js?v=18"></script>
-    <script src="js/Gameoverscene.js?v=18"></script>
-    <script src="js/Dangnhapscene.js?v=18"></script>
+    <script src="js/menuScene.js?v=19"></script>
+    <script src="js/loadgame.js?v=19"></script>
+    <script src="js/levelScene.js?v=19"></script>
+    <script src="js/guideScene.js?v=19"></script>
+    <script src="js/VictoryScene.js?v=19"></script>
+    <script src="js/Gameoverscene.js?v=19"></script>
+    <script src="js/Dangnhapscene.js?v=19"></script>
 
-    <script src="js/HuongDanLevel1.js?v=18"></script>
-    <script src="js/HuongDanLevel2.js?v=18"></script>
-    <script src="js/HuongDanLevel3.js?v=18"></script>
-    <script src="js/HuongDanLevel4.js?v=18"></script>
-    <script src="js/HuongDanLevel5.js?v=18"></script>
+    <script src="js/HuongDanLevel1.js?v=19"></script>
+    <script src="js/HuongDanLevel2.js?v=19"></script>
+    <script src="js/HuongDanLevel3.js?v=19"></script>
+    <script src="js/HuongDanLevel4.js?v=19"></script>
+    <script src="js/HuongDanLevel5.js?v=19"></script>
 
-    <script src="js/level1Scene.js?v=18"></script>
-    <script src="js/level2Scene.js?v=18"></script>
-    <script src="js/level3Scene.js?v=18"></script>
-    <script src="js/level4Scene.js?v=18"></script>
-    <script src="js/level5Scene.js?v=18"></script>
+    <script src="js/level1Scene.js?v=19"></script>
+    <script src="js/level2Scene.js?v=19"></script>
+    <script src="js/level3Scene.js?v=19"></script>
+    <script src="js/level4Scene.js?v=19"></script>
+    <script src="js/level5Scene.js?v=19"></script>
 
     <style>
         html, body {
@@ -933,33 +933,39 @@
         }
 
         .tholan-icon-preview {
-            flex: 0 0 66px;
-            width: 66px;
-            height: 66px;
-            border-radius: 12px;
+            flex: 0 0 74px;
+            width: 74px;
+            height: 74px;
+            border-radius: 14px;
             background: rgba(74, 163, 200, 0.16);
+            border: 1.5px solid rgba(217, 168, 78, 0.35);
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 8px;
+            box-sizing: border-box;
             overflow: hidden;
         }
         .tholan-icon-preview img {
-            max-width: 52px;
-            max-height: 52px;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
             image-rendering: pixelated;
         }
-        .tholan-sprite-diver {
-            background-image: url('assets/NguoiNhienLieu.png');
-            background-position: 0 0;
-            background-size: 330px 396px;
-            image-rendering: pixelated;
-        }
-        .tholan-sprite-heart {
-            background-image: url('assets/CoHoi.png');
-            background-position: 6px 11px;
-            background-size: 192px auto;
-            background-repeat: no-repeat;
-            image-rendering: pixelated;
+        .tholan-exit-preview {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            background: #0b2642;
+            border: 2.5px solid #d9a84e;
+            color: #f7e3b5;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .tholan-steps-grid {
