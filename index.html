@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Đại Dương</title>
+    <link rel="icon" href="assets/icon.png">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <script src="js/questionManager.js"></script>
+    <script src="js/questionBankUI.js"></script>
+
+    <script src="js/menuScene.js"></script>
+    <script src="js/loadgame.js"></script>
+    <script src="js/levelScene.js"></script>
+    <script src="js/guideScene.js"></script>
+    <script src="js/VictoryScene.js"></script>
+    <script src="js/Gameoverscene.js"></script>
+    <script src="js/Dangnhapscene.js"></script>
+
+    <script src="js/HuongDanLevel1.js"></script>
+    <script src="js/HuongDanLevel2.js"></script>
+    <script src="js/HuongDanLevel3.js"></script>
+    <script src="js/HuongDanLevel4.js"></script>
+    <script src="js/HuongDanLevel5.js"></script>
+
+    <script src="js/level1Scene.js"></script>
+    <script src="js/level2Scene.js"></script>
+    <script src="js/level3Scene.js"></script>
+    <script src="js/level4Scene.js"></script>
+    <script src="js/level5Scene.js"></script>
+
+    <style>
+        @font-face {
+            font-family: 'pixel_font';
+            src: url('assets/font/pixel_font.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            background: #02182b;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        /* ---- Shared Modal Backdrop ---- */
+        .tholan-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(2, 18, 36, 0.78);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* ---- In-Game Quiz Modal ---- */
+        .tholan-quiz-card {
+            width: min(860px, 95vw);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
+            border: 5px solid #004e89;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            padding: 26px 30px;
+            color: #0b2545;
+            box-sizing: border-box;
+        }
+
+        .tholan-quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .tholan-quiz-badge {
+            background: #004e89;
+            color: #ffe066;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .tholan-quiz-hint {
+            font-size: 14px;
+            color: #3a6085;
+            font-weight: 600;
+        }
+
+        .tholan-quiz-question {
+            font-size: clamp(20px, 2.4vw, 28px);
+            font-weight: 700;
+            line-height: 1.4;
+            color: #08203e;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .tholan-quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .tholan-quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tholan-quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            background: #003566;
+            color: #ffffff;
+            border: 2px solid #004e89;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 17px;
+            line-height: 1.35;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tholan-quiz-option:hover:not(:disabled) {
+            background: #00509d;
+            transform: translateY(-2px);
+        }
+
+        .tholan-quiz-option:disabled {
+            cursor: default;
+        }
+
+        .tholan-quiz-option.is-correct {
+            background: #1b8a4b;
+            border-color: #136837;
+        }
+
+        .tholan-quiz-option.is-wrong {
+            background: #c92a2a;
+            border-color: #9c1c1c;
+        }
+
+        .tholan-opt-letter {
+            flex: 0 0 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.18);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .tholan-quiz-feedback {
+            margin-top: 18px;
+            min-height: 26px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .tholan-quiz-feedback.is-correct { color: #1b8a4b; }
+        .tholan-quiz-feedback.is-wrong { color: #c92a2a; }
+
+        /* ---- Question Bank & Settings Panel ---- */
+        .tholan-bank-panel {
+            width: min(940px, 96vw);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            background: #0b2545;
+            color: #eaf4ff;
+            border: 2px solid #1d6fa5;
+            border-radius: 16px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+        }
+
+        .tholan-bank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 24px;
+            background: #071a33;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .tholan-bank-header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: #ffe066;
+        }
+
+        .tholan-bank-sub {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #9ec5e8;
+        }
+
+        .tholan-close-btn {
+            background: transparent;
+            border: none;
+            color: #9ec5e8;
+            font-size: 30px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 6px;
+        }
+        .tholan-close-btn:hover { color: #ffffff; }
+
+        .tholan-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 10px 24px 0;
+            background: #071a33;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            flex-wrap: wrap;
+        }
+
+        .tholan-tab {
+            background: transparent;
+            border: none;
+            color: #9ec5e8;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+        }
+        .tholan-tab:hover { color: #ffffff; }
+        .tholan-tab.is-active {
+            color: #ffe066;
+            border-bottom-color: #ffe066;
+        }
+
+        .tholan-bank-body {
+            padding: 20px 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .tholan-bank-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 24px;
+            background: #071a33;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .tholan-toast {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .tholan-toast.is-visible { opacity: 1; }
+        .tholan-toast.is-success { color: #69db7c; }
+        .tholan-toast.is-error { color: #ff8787; }
+
+        /* Buttons & Inputs */
+        .tholan-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+        .tholan-btn-primary {
+            background: #1c7ed6;
+            color: #ffffff;
+        }
+        .tholan-btn-primary:hover { background: #228be6; }
+        .tholan-btn-secondary {
+            background: #134074;
+            color: #eaf4ff;
+            border: 1px solid #2b6cb0;
+        }
+        .tholan-btn-secondary:hover { background: #1d5494; }
+        .tholan-btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: #d0e7ff;
+        }
+        .tholan-btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+        .tholan-input {
+            background: #071a33;
+            color: #ffffff;
+            border: 1px solid #2b6cb0;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        /* Settings Tab */
+        .tholan-quick-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .tholan-quick-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tholan-chip {
+            background: #134074;
+            color: #ffe066;
+            border: 1px solid #2b6cb0;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tholan-chip:hover { background: #1c7ed6; color: #fff; }
+
+        .tholan-level-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tholan-level-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .tholan-level-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        .tholan-level-meta {
+            margin-top: 3px;
+            font-size: 12.5px;
+        }
+        .tholan-ok-tag { color: #69db7c; }
+        .tholan-warn-tag { color: #ffd43b; }
+
+        .tholan-stepper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tholan-step-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid #2b6cb0;
+            background: #134074;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .tholan-step-btn:hover { background: #1c7ed6; }
+
+        .tholan-level-input {
+            width: 64px;
+            text-align: center;
+            background: #071a33;
+            color: #ffe066;
+            border: 1px solid #2b6cb0;
+            border-radius: 8px;
+            padding: 7px 6px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .tholan-unit {
+            font-size: 14px;
+            color: #9ec5e8;
+        }
+
+        .tholan-action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Import Tab */
+        .tholan-import-mode {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        .tholan-import-mode label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .tholan-dropzone {
+            border: 2px dashed #4dabf7;
+            border-radius: 14px;
+            padding: 28px 20px;
+            text-align: center;
+            background: rgba(77, 171, 247, 0.08);
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .tholan-dropzone.is-dragover,
+        .tholan-dropzone:hover {
+            background: rgba(77, 171, 247, 0.16);
+            border-color: #ffe066;
+        }
+        .tholan-drop-icon { font-size: 38px; margin-bottom: 8px; }
+        .tholan-drop-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .tholan-drop-hint { font-size: 13px; color: #9ec5e8; margin-bottom: 14px; }
+
+        .tholan-import-result { margin-top: 14px; }
+        .tholan-status-info { padding: 10px 14px; border-radius: 8px; background: rgba(77, 171, 247, 0.18); font-size: 14px; }
+        .tholan-status-ok { padding: 12px 14px; border-radius: 8px; background: rgba(43, 138, 62, 0.25); border: 1px solid #40c057; font-size: 14px; }
+        .tholan-status-warn { margin-top: 6px; font-size: 12.5px; color: #ffd43b; }
+        .tholan-status-error { padding: 12px 14px; border-radius: 8px; background: rgba(201, 42, 42, 0.25); border: 1px solid #ff6b6b; font-size: 14px; }
+        .tholan-status-error ul { margin: 6px 0 0 18px; padding: 0; }
+
+        .tholan-template-box {
+            margin-top: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .tholan-template-title { font-weight: 700; margin-bottom: 10px; font-size: 15px; }
+        .tholan-template-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .tholan-format-guide { font-size: 13px; color: #bdd8f1; line-height: 1.5; }
+        .tholan-format-guide ul { margin: 6px 0 0 18px; padding: 0; }
+        .tholan-format-guide code {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ffe066;
+        }
+
+        /* List Tab */
+        .tholan-list-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .tholan-list-toolbar input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .tholan-add-form {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+        .tholan-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .tholan-span-2 { grid-column: span 2; }
+
+        .tholan-q-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .tholan-q-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .tholan-q-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .tholan-q-tag {
+            flex: 0 0 auto;
+            background: #134074;
+            color: #ffe066;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+        .tholan-q-text {
+            flex: 1;
+            font-size: 14.5px;
+            line-height: 1.4;
+        }
+        .tholan-del-btn {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff8787;
+            border: 1px solid rgba(255, 107, 107, 0.4);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .tholan-del-btn:hover { background: #c92a2a; color: #fff; }
+        .tholan-q-opts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .tholan-mini-opt {
+            font-size: 12.5px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 4px 9px;
+            border-radius: 6px;
+            color: #cde3f7;
+        }
+        .tholan-mini-opt.is-ans {
+            background: rgba(43, 138, 62, 0.35);
+            border: 1px solid #40c057;
+            color: #b2f2bb;
+        }
+        .tholan-empty {
+            text-align: center;
+            padding: 28px;
+            color: #9ec5e8;
+        }
+    </style>
+
+</head>
+<body>
+    <script>
+        var config = {
+            type: Phaser.AUTO,
+            width: 1920,
+            height: 1080,
+            physics: {
+                default: 'arcade',
+                arcade: {
+                    gravity: 0,
+                    debug: false
+                }
+            },
+            pixelArt: false,
+            render: {
+                antialias: false
+            },
+            scale: {
+                mode: Phaser.Scale.ENVELOP,
+                autoCenter: Phaser.Scale.CENTER_BOTH
+            },
+            scene: [
+                LoadGame,
+                MenuScene,
+                LeverScene,
+                GuideScene,
+                HuongDanLevel1,
+                HuongDanLevel2,
+                HuongDanLevel3,
+                HuongDanLevel4,
+                HuongDanLevel5,
+                Level1Scene,
+                Level2Scene,
+                Level3Scene,
+                Level4Scene,
+                Level5Scene,
+                Victoryscene,
+                GameOverScene,
+                Dangnhapscene
+            ]
+        };
+
+        var game = new Phaser.Game(config);
+    </script>
+</body>
+</html>

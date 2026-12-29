@@ -1,0 +1,39 @@
+Câu 1: Hệ điều hành nào được phát triển từ mã nguồn mở và ra mắt lần đầu năm 1991?
+A. Windows
+B. Linux
+C. macOS
+D. Android
+Đáp án: B
+Màn: 1
+
+Câu 2: Chức năng chính của hệ điều hành là gì?
+A. Quản lý các thiết bị của hệ thống
+B. Soạn thảo văn bản và duyệt web
+C. Tạo giao diện trung gian giữa phần mềm và phần cứng
+D. Viết chương trình bằng ngôn ngữ Python
+Đáp án: C
+Màn: 1
+
+Câu 3: RAM là viết tắt của cụm từ nào sau đây?
+A. Read Access Memory
+B. Random Access Memory
+C. Run Application Memory
+D. Rapid Action Module
+Đáp án: B
+Màn: 2
+
+Câu 4: Thiết bị nào sau đây là thiết bị ra (Output device)?
+A. Bàn phím
+B. Chuột máy tính
+C. Màn hình
+D. Máy quét (Scanner)
+Đáp án: C
+Màn: 0
+
+Câu 5: Giao thức nào thường dùng để truyền tải trang web an toàn trên Internet?
+A. FTP
+B. SMTP
+C. HTTPS
+D. POP3
+Đáp án: C
+Màn: 0

@@ -1,0 +1,57 @@
+[
+  {
+    "level": 1,
+    "question": "Hệ điều hành nào được phát triển từ mã nguồn mở và ra mắt lần đầu năm 1991?",
+    "options": [
+      "Windows",
+      "Linux",
+      "macOS",
+      "Android"
+    ],
+    "answer": "B"
+  },
+  {
+    "level": 1,
+    "question": "Chức năng chính của hệ điều hành là gì?",
+    "options": [
+      "Quản lý các thiết bị của hệ thống",
+      "Soạn thảo văn bản và duyệt web",
+      "Tạo giao diện trung gian giữa phần mềm và phần cứng",
+      "Viết chương trình bằng ngôn ngữ Python"
+    ],
+    "answer": "C"
+  },
+  {
+    "level": 2,
+    "question": "RAM là viết tắt của cụm từ nào sau đây?",
+    "options": [
+      "Read Access Memory",
+      "Random Access Memory",
+      "Run Application Memory",
+      "Rapid Action Module"
+    ],
+    "answer": "B"
+  },
+  {
+    "level": 0,
+    "question": "Thiết bị nào sau đây là thiết bị ra (Output device)?",
+    "options": [
+      "Bàn phím",
+      "Chuột máy tính",
+      "Màn hình",
+      "Máy quét (Scanner)"
+    ],
+    "answer": "C"
+  },
+  {
+    "level": 0,
+    "question": "Giao thức nào thường dùng để truyền tải trang web an toàn trên Internet?",
+    "options": [
+      "FTP",
+      "SMTP",
+      "HTTPS",
+      "POP3"
+    ],
+    "answer": "C"
+  }
+]
