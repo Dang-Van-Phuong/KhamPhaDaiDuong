@@ -434,11 +434,83 @@
         return container;
     }
 
+    /**
+     * Creates a 3D Deep-Sea Expedition chamfered metallic briefing panel (for HuongDanLevel1..5).
+     */
+    function createExpeditionDialog(scene, x, y, width, height) {
+        var g = scene.add.graphics().setDepth(1);
+        var hw = width / 2;
+        var hh = height / 2;
+        var cut = 28;
+
+        function pts(w, h, c, dy) {
+            var a = w / 2;
+            var b = h / 2;
+            return [
+                { x: x - a + c, y: y - b + dy },
+                { x: x + a - c, y: y - b + dy },
+                { x: x + a,     y: y - b + c + dy },
+                { x: x + a,     y: y + b - c + dy },
+                { x: x + a - c, y: y + b + dy },
+                { x: x - a + c, y: y + b + dy },
+                { x: x - a,     y: y + b - c + dy },
+                { x: x - a,     y: y - b + c + dy }
+            ];
+        }
+
+        // Deep ambient 3D shadow
+        g.fillStyle(0x010913, 0.78);
+        g.fillPoints(pts(width, height, cut, 14), true);
+
+        // 3D steel extrusion ledge
+        g.fillStyle(0x031120, 0.98);
+        g.fillPoints(pts(width, height, cut, 6), true);
+
+        // Main dark titanium console body
+        g.fillStyle(0x071d33, 0.94);
+        g.fillPoints(pts(width, height, cut, 0), true);
+
+        // Subtle metallic header strip
+        g.fillStyle(0x0c2e4d, 0.85);
+        g.fillRect(x - hw + cut, y - hh + 4, width - cut * 2, 118);
+
+        // Inner sonar-blue technical frame
+        g.lineStyle(1.5, 0x4aa3c8, 0.35);
+        g.strokePoints(pts(width - 20, height - 20, cut - 5, 0), true);
+
+        // Outer brushed brass-gold rim
+        g.lineStyle(4, 0xd9a84e, 0.95);
+        g.strokePoints(pts(width, height, cut, 0), true);
+
+        // Brass divider line under title
+        var divY = y - hh + 122;
+        g.lineStyle(2, 0xd9a84e, 0.75);
+        g.lineBetween(x - hw + 60, divY, x - 24, divY);
+        g.lineBetween(x + 24, divY, x + hw - 60, divY);
+        g.fillStyle(0xf2c96b, 0.95);
+        g.fillPoints([
+            { x: x,      y: divY - 8 },
+            { x: x + 9,  y: divY },
+            { x: x,      y: divY + 8 },
+            { x: x - 9,  y: divY }
+        ], true);
+
+        // Corner brass rivets
+        g.fillStyle(0xe5b95c, 0.85);
+        g.fillCircle(x - hw + 34, y - hh + 34, 5);
+        g.fillCircle(x + hw - 34, y - hh + 34, 5);
+        g.fillCircle(x - hw + 34, y + hh - 34, 5);
+        g.fillCircle(x + hw - 34, y + hh - 34, 5);
+
+        return g;
+    }
+
     global.VisualFX = {
         addOceanAtmosphere: addOceanAtmosphere,
         addCockpitHudTrim: addCockpitHudTrim,
         attachSubmarineFX: attachSubmarineFX,
         spawnImpactFX: spawnImpactFX,
-        create3DButton: create3DButton
+        create3DButton: create3DButton,
+        createExpeditionDialog: createExpeditionDialog
     };
 })(window);

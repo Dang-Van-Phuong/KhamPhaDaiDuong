@@ -40,6 +40,7 @@ var HuongDanLevel4 = new Phaser.Class({
             vienTop.setDisplaySize(vienWidth, vienHeight);
             var vienBottom = this.add.image(config.width / 2, config.height - vienHeight / 2, 'vien');
             vienBottom.setDisplaySize(vienWidth, vienHeight);
+            VisualFX.addCockpitHudTrim(this);
                 // hien hinh anh len man hinh
             this.add.image(950, config.height - 50, 'icon_die').setScale(1.4);
             // this.add.image(config.width / 2 + 175, config.height - 50, 'nguloi').setScale(1.15);
@@ -83,31 +84,31 @@ var HuongDanLevel4 = new Phaser.Class({
         // bien thoi gian
         this.oxi = 2000;
         this.oxiText = this.add.text(150, config.height - 84, this.oxi, {
-            fontSize: '55px',
+            fontSize: '46px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }),
         // bien thoi gian
         this.thoigian = 10;
         this.thoigianText = this.add.text(950, config.height - 84, this.thoigian, {
-            fontSize: '55px',
+            fontSize: '46px',
             fill: '#ffffff',
             fontFamily: '"Baloo 2", "Nunito", sans-serif',
         }).setDepth(1);
          // bien cap do
-         var levelText = this.add.text(50, 18, 'Cấp độ: 4', { fontSize: '55px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
+         var levelText = this.add.text(50, 18, 'Cấp độ: 4', { fontSize: '46px', fill: '#ffffff', fontFamily: '"Baloo 2", "Nunito", sans-serif' });
          levelText.setDepth(1);
 
         //  this.nguloi = 20; // ngu loi ban dau
         //  this.nguloiText = this.add.text(1150, config.height - 84, this.nguloi, {
-        //      fontSize: '55px',
+        //      fontSize: '46px',
         //      fill: '#ffffff',
         //      fontFamily: '"Baloo 2", "Nunito", sans-serif',
         //  }).setDepth(1);
          // bien diem
          this.ScoreCount = 0,
          this.ScoreText = this.add.text(1320, 18, 'Điểm: ' + this.ScoreCount, {
-             fontSize: '55px',
+             fontSize: '46px',
              fill: '#ffffff',
              fontFamily: '"Nunito", sans-serif'
          });
@@ -115,7 +116,7 @@ var HuongDanLevel4 = new Phaser.Class({
 
          this.nguloi = 18,
          this.ScoreText = this.add.text(1740, 925, this.nguloi, {
-             fontSize: '55px',
+             fontSize: '46px',
              fill: '#ffffff',
              fontFamily: '"Nunito", sans-serif'
          });
@@ -137,61 +138,59 @@ var HuongDanLevel4 = new Phaser.Class({
                  var centerX = config.width / 2;
                  var centerY = config.height / 2;
          
-                 var rectangle = self.add.rectangle(centerX, centerY, 850, 650, 0xFFFFFF);
-                 rectangle.setOrigin(0.5);
-                 rectangle.setStrokeStyle(7, 0x000000); // Độ rộng của đường nét và màu sắc (0x000000 là màu đen)
+                 var rectangle = VisualFX.createExpeditionDialog(self, centerX, centerY, 960, 620); // Độ rộng của đường nét và màu sắc (0x000000 là màu đen)
 
                 // Tăng giá trị textY để xuống dòng mới
-                var textY = centerY - 650 / 2 + 70;
+                var textY = centerY - 248;
 
             // Tạo văn bản cho dòng đầu tiên
                 var message2 = "Xin thông báo";
                 var style2 = {
-                    fontSize: '80px',
-                    fill: '#FF0000',
+                    fontSize: '66px',
+                    fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontStyle: 'bold',
                     fontFamily: '"Nunito", sans-serif',
                     align: 'center',
                     baselineY: 0,
                 };
 
                 var text2 = self.add.text(centerX, textY, message2, style2);
-                text2.setOrigin(0.5);
-                textY += 250; // Thay đổi giá trị này tùy vào khoảng cách bạn muốn giữa hai dòng
+                text2.setOrigin(0.5).setDepth(2);
+                textY += 245; // Thay đổi giá trị này tùy vào khoảng cách bạn muốn giữa hai dòng
 
             // Tạo văn bản cho dòng thứ hai
-                var message3 = "Tàu ngầm đến vùng tĩnh lặng.\n Hãy bắt đầu khám phá \n và cần lưu ý các đều sau!"
+                var message3 = "Tàu ngầm đến vùng tĩnh lặng.\n Hãy bắt đầu khám phá \n và cần lưu ý các điều sau!"
                 //Hãy thám hiểm và tránh né các con quái vật\nĐón người tiếp nhiên liệu bằng \n cách rước và trả lời câu hỏi\nSử dụng bom ngư lôi khi cần thiết!";
                 var style3 = {
-                    fontSize: '55px', 
-                    fill: 0xFFFFFF, // Màu trắng
+                    fontSize: '46px', 
+                    fill: '#e6f4ff', fontStyle: 'bold', // Màu trắng
                     fontFamily: '"Nunito", sans-serif',
                     align: 'center',
-                    lineSpacing: 40,  // Điều chỉnh khoảng cách giữa các dòng
+                    lineSpacing: 26,  // Điều chỉnh khoảng cách giữa các dòng
                 };
                 var text3 = self.add.text(centerX, textY, message3, style3);
-                text3.setOrigin(0.5);                
+                text3.setOrigin(0.5).setDepth(2);                
     
                //
                var message4 = "Thả ngư lôi vào 10 con cá mập\n và trả lời câu hỏi để lấy oxi\nđể qua cấp độ sâu hơn. Bởi vì...";
                var style4 = {
-                   fontSize: '55px',
-                   fill: 0xFFFFFF, // Màu trắng
+                   fontSize: '46px',
+                   fill: '#e6f4ff', fontStyle: 'bold', // Màu trắng
                    fontFamily: '"Nunito", sans-serif',
                    align: 'center',
-                   lineSpacing: 40,  // Điều chỉnh khoảng cách giữa các dòng
+                   lineSpacing: 26,  // Điều chỉnh khoảng cách giữa các dòng
                };
                var text4 = self.add.text(centerX, textY, message4, style4);
-               text4.setOrigin(0.5);
+               text4.setOrigin(0.5).setDepth(2);
                text4.visible = false; // Ẩn ngay từ đầu
 
 
                var message5 = "-Oxi và ngư lôi ở vùng này rất ít\n hết 1 trong 2 bạn sẽ thua \n             Chúc may mắn!";
                var style5 = {
-                   fontSize: '55px',
-                   fill: 0xFFFFFF, // Màu trắng
+                   fontSize: '46px',
+                   fill: '#e6f4ff', fontStyle: 'bold', // Màu trắng
                    fontFamily: '"Nunito", sans-serif',
                    align: 'center',
-                   lineSpacing: 40,  // Điều chỉnh khoảng cách giữa các dòng
+                   lineSpacing: 26,  // Điều chỉnh khoảng cách giữa các dòng
                };
                
                var text5 = self.add.text(centerX, textY, message5, style5);
@@ -200,17 +199,8 @@ var HuongDanLevel4 = new Phaser.Class({
                textY += 250; // Tăng giá trị textY để xuống dòng mới
                
                
-                var button = self.add.sprite(1250, 800, 'nutbam');
-                button.setScale(0.3, 0.28);
-
-                // Thêm văn bản lên trên nút bấm
-                var buttonText = self.add.text(button.x, button.y, 'Tiếp tục', {
-                    fontSize: '35px',
-                    fill: '0xFFFFFF',
-                    fontFamily: '"Nunito", sans-serif',
-                    align: 'center',
-                });
-                buttonText.setOrigin(0.5);
+                var button = VisualFX.create3DButton(self, centerX + 275, centerY + 232, 260, 74, 'Tiếp tục →', { fontSize: '34px', primary: true });
+                var buttonText = button.list[1];
                   // Tạo sự kiện click cho nút
                   
                 
@@ -221,7 +211,7 @@ var HuongDanLevel4 = new Phaser.Class({
             this.tron4 = null;
             // Tạo sự kiện click cho nút
             // Tạo sự kiện click cho nút
-            button.setInteractive().on('pointerdown', function () {
+            button.on('pointerup', function () {
                 // Đặt giá trị mặc định cho các trạng thái mới
             
                 switch (instructionState) {
