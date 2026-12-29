@@ -38,19 +38,58 @@ var MenuScene = new Phaser.Class({
         guideButton.setStyle({ fontFamily: 'pixel_font' });
 
         var statusText = this.add.text(this.game.config.width / 2, 975, '', {
-            fontSize: '36px',
+            fontSize: '34px',
             fill: '#aef6ff',
             fontFamily: 'Arial, sans-serif',
             fontStyle: 'bold'
         }).setOrigin(0.5);
 
+        var authButton = this.add.text(this.game.config.width - 50, 55, '', {
+            fontSize: '34px',
+            fill: '#ffe066',
+            fontFamily: 'Arial, sans-serif',
+            fontStyle: 'bold',
+            backgroundColor: '#003366',
+            padding: { x: 22, y: 12 }
+        }).setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
+
         var refreshStatus = function () {
             if (!statusText || !statusText.active) return;
             var totalQ = QuestionManager.getQuestions().length;
             var c = QuestionManager.getLevelCounts();
-            statusText.setText('Kho câu hỏi: ' + totalQ + ' câu   |   Màn 1–5: ' + c[1] + ' / ' + c[2] + ' / ' + c[3] + ' / ' + c[4] + ' / ' + c[5] + ' câu');
+            var teacher = AuthManager.getCurrentTeacher();
+            var shared = AuthManager.getSharedSession();
+            var ownerLabel = AuthManager.getActiveOwnerLabel();
+
+            if (teacher) {
+                authButton.setText('GV: ' + teacher.displayName + '  |  Đăng xuất');
+                authButton.setStyle({ backgroundColor: '#1b6e3c', fill: '#ffffff' });
+            } else {
+                authButton.setText('Đăng nhập Giáo viên');
+                authButton.setStyle({ backgroundColor: '#003366', fill: '#ffe066' });
+            }
+
+            var modePrefix = shared
+                ? 'Chế độ Học sinh (Bộ đề: ' + ownerLabel + ')'
+                : (teacher ? 'Giáo viên: ' + teacher.displayName : 'Bộ đề đang dùng: ' + ownerLabel);
+
+            statusText.setText(modePrefix + '   |   ' + totalQ + ' câu   |   Màn 1–5: ' + c[1] + '/' + c[2] + '/' + c[3] + '/' + c[4] + '/' + c[5]);
         };
         refreshStatus();
+
+        authButton.on('pointerdown', function () {
+            if (AuthManager.isTeacherLoggedIn()) {
+                AuthManager.logout();
+                refreshStatus();
+            } else {
+                AuthUI.open({
+                    mode: 'login',
+                    onSuccess: function () {
+                        refreshStatus();
+                    }
+                });
+            }
+        }, this);
 
         // Thêm sự kiện click cho mỗi nút
         startButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
@@ -60,7 +99,10 @@ var MenuScene = new Phaser.Class({
             this.scene.start('LeverScene');
         }, this);
         quetionsButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
-            QuestionBankUI.open('settings', refreshStatus);
+            AuthUI.requireTeacher(function () {
+                refreshStatus();
+                QuestionBankUI.open('settings', refreshStatus);
+            });
         }, this);
 
         guideButton.setInteractive({ useHandCursor: true }).on('pointerdown', function () {

@@ -59,13 +59,15 @@ var LeverScene = new Phaser.Class({
         }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
         configButton.on('pointerdown', function () {
-            QuestionBankUI.open('settings', () => {
-                var c = QuestionManager.getLevelCounts();
-                button1.setText("Mức 1 (" + c[1] + " câu)");
-                button2.setText("Mức 2 (" + c[2] + " câu)");
-                button3.setText("Mức 3 (" + c[3] + " câu)");
-                button4.setText("Mức 4 (" + c[4] + " câu)");
-                button5.setText("Mức 5 (" + c[5] + " câu)");
+            AuthUI.requireTeacher(() => {
+                QuestionBankUI.open('settings', () => {
+                    var c = QuestionManager.getLevelCounts();
+                    button1.setText("Mức 1 (" + c[1] + " câu)");
+                    button2.setText("Mức 2 (" + c[2] + " câu)");
+                    button3.setText("Mức 3 (" + c[3] + " câu)");
+                    button4.setText("Mức 4 (" + c[4] + " câu)");
+                    button5.setText("Mức 5 (" + c[5] + " câu)");
+                });
             });
         }, this);
 

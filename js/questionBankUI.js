@@ -31,10 +31,15 @@
             '  <div class="tholan-bank-header">',
             '    <div>',
             '      <h2>Ngân Hàng Câu Hỏi &amp; Cài Đặt Màn Chơi</h2>',
-            '      <p class="tholan-bank-sub">Nhập câu hỏi từ file (.xlsx, .csv, .txt, .json) và tùy chỉnh số câu hỏi cho từng màn 1–5</p>',
+            '      <p class="tholan-bank-sub" id="tholan-bank-teacher-sub">Nhập câu hỏi từ file (.xlsx, .csv, .txt, .json) và tùy chỉnh số câu hỏi cho từng màn 1–5</p>',
             '    </div>',
-            '    <button type="button" class="tholan-close-btn" id="tholan-bank-close" title="Đóng">&times;</button>',
+            '    <div class="tholan-header-actions">',
+            '      <button type="button" class="tholan-btn tholan-btn-share" id="tholan-share-link-btn" title="Tạo link chia sẻ bộ đề này cho học sinh chơi trên mọi thiết bị">Tạo link cho học sinh</button>',
+            '      <button type="button" class="tholan-btn tholan-btn-ghost" id="tholan-logout-btn" title="Đăng xuất / Đổi giáo viên">Đăng xuất</button>',
+            '      <button type="button" class="tholan-close-btn" id="tholan-bank-close" title="Đóng">&times;</button>',
+            '    </div>',
             '  </div>',
+            '  <div id="tholan-share-box" class="tholan-share-box" style="display:none;"></div>',
             '  <div class="tholan-tabs">',
             '    <button type="button" class="tholan-tab is-active" data-tab="settings">Cài đặt số câu mỗi màn</button>',
             '    <button type="button" class="tholan-tab" data-tab="import">Nhập từ file</button>',
@@ -58,6 +63,45 @@
         overlayEl.querySelector('#tholan-bank-done').addEventListener('click', close);
         overlayEl.addEventListener('click', function (e) {
             if (e.target === overlayEl) close();
+        });
+
+        overlayEl.querySelector('#tholan-share-link-btn').addEventListener('click', function () {
+            if (!global.AuthManager) return;
+            var link = global.AuthManager.createShareLink(
+                global.QuestionManager.getQuestions(),
+                global.QuestionManager.getLevelCounts()
+            );
+            var box = document.getElementById('tholan-share-box');
+            box.style.display = 'flex';
+            box.innerHTML = [
+                '<span class="tholan-share-label">Link gửi học sinh (chứa bộ đề &amp; số câu của bạn):</span>',
+                '<input type="text" class="tholan-input tholan-share-input" id="tholan-share-url-input" readonly value="' + escapeHtml(link) + '" />',
+                '<button type="button" class="tholan-btn tholan-btn-primary" id="tholan-copy-share-btn">Sao chép</button>'
+            ].join('');
+            var inp = document.getElementById('tholan-share-url-input');
+            var copyBtn = document.getElementById('tholan-copy-share-btn');
+            copyBtn.addEventListener('click', function () {
+                inp.select();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(link).then(function () {
+                        showToast('Đã sao chép link chia sẻ cho học sinh!', 'success');
+                    }).catch(function () {
+                        document.execCommand('copy');
+                        showToast('Đã sao chép link chia sẻ cho học sinh!', 'success');
+                    });
+                } else {
+                    document.execCommand('copy');
+                    showToast('Đã sao chép link chia sẻ cho học sinh!', 'success');
+                }
+            });
+            showToast('Đã tạo link chia sẻ bộ đề cho học sinh!', 'success');
+        });
+
+        overlayEl.querySelector('#tholan-logout-btn').addEventListener('click', function () {
+            if (global.AuthManager) {
+                global.AuthManager.logout();
+            }
+            close();
         });
 
         overlayEl.querySelectorAll('.tholan-tab').forEach(function (btn) {
@@ -454,6 +498,15 @@
     function open(initialTab, onClose) {
         ensureOverlayDOM();
         onCloseCallback = typeof onClose === 'function' ? onClose : null;
+        var teacher = global.AuthManager && global.AuthManager.getCurrentTeacher();
+        var sub = document.getElementById('tholan-bank-teacher-sub');
+        if (sub) {
+            sub.textContent = teacher
+                ? 'Đang đăng nhập: ' + teacher.displayName + ' (@' + teacher.username + ') — Mọi câu hỏi & cài đặt được lưu riêng cho tài khoản này'
+                : 'Nhập câu hỏi từ file (.xlsx, .csv, .txt, .json) và tùy chỉnh số câu hỏi cho từng màn 1–5';
+        }
+        var shareBox = document.getElementById('tholan-share-box');
+        if (shareBox) shareBox.style.display = 'none';
         updateBadge();
         overlayEl.style.display = 'flex';
         switchTab(initialTab || 'settings');

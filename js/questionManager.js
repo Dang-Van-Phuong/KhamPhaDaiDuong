@@ -214,11 +214,36 @@
         };
     }
 
-    // ---- Storage ----
+    // ---- Storage (Scoped per Teacher via AuthManager) ----
+
+    function getQuestionsKey() {
+        var ns = (global.AuthManager && global.AuthManager.getActiveNamespace)
+            ? global.AuthManager.getActiveNamespace()
+            : 'default';
+        return STORAGE_QUESTIONS_KEY + '_' + ns;
+    }
+
+    function getSettingsKey() {
+        var ns = (global.AuthManager && global.AuthManager.getActiveNamespace)
+            ? global.AuthManager.getActiveNamespace()
+            : 'default';
+        return STORAGE_SETTINGS_KEY + '_' + ns;
+    }
 
     function loadQuestions() {
+        if (global.AuthManager && global.AuthManager.getSharedSession) {
+            var shared = global.AuthManager.getSharedSession();
+            if (shared && Array.isArray(shared.questions) && shared.questions.length > 0) {
+                return clone(shared.questions);
+            }
+        }
         try {
-            var raw = localStorage.getItem(STORAGE_QUESTIONS_KEY);
+            var key = getQuestionsKey();
+            var raw = localStorage.getItem(key);
+            // Migrate legacy unscoped data into 'giaovien' account if present
+            if (!raw && key === STORAGE_QUESTIONS_KEY + '_giaovien') {
+                raw = localStorage.getItem(STORAGE_QUESTIONS_KEY);
+            }
             if (!raw) return clone(DEFAULT_QUESTIONS);
             var parsed = JSON.parse(raw);
             if (!Array.isArray(parsed) || parsed.length === 0) return clone(DEFAULT_QUESTIONS);
@@ -231,7 +256,7 @@
 
     function saveQuestions(list) {
         try {
-            localStorage.setItem(STORAGE_QUESTIONS_KEY, JSON.stringify(list));
+            localStorage.setItem(getQuestionsKey(), JSON.stringify(list));
         } catch (e) {
             console.error('Lỗi lưu ngân hàng câu hỏi:', e);
         }
@@ -239,8 +264,18 @@
     }
 
     function loadLevelCounts() {
+        if (global.AuthManager && global.AuthManager.getSharedSession) {
+            var shared = global.AuthManager.getSharedSession();
+            if (shared && shared.levelCounts) {
+                return clone(shared.levelCounts);
+            }
+        }
         try {
-            var raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+            var key = getSettingsKey();
+            var raw = localStorage.getItem(key);
+            if (!raw && key === STORAGE_SETTINGS_KEY + '_giaovien') {
+                raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+            }
             if (!raw) return clone(DEFAULT_LEVEL_COUNTS);
             var parsed = JSON.parse(raw);
             var result = clone(DEFAULT_LEVEL_COUNTS);
@@ -265,7 +300,7 @@
             }
         }
         try {
-            localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(clean));
+            localStorage.setItem(getSettingsKey(), JSON.stringify(clean));
         } catch (e) {
             console.error('Lỗi lưu cài đặt màn chơi:', e);
         }
