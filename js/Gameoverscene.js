@@ -24,15 +24,11 @@ var GameOverScene = new Phaser.Class({
         image.setScale(scale).setScrollFactor(0);
 
         // Thêm hàm createMenuButton vào đối tượng GameOverScene
-        this.createMenuButton("Chơi lại", this.doTryAgain, this.game.config.width / 2, 600);
-        this.buttonMainMenu = this.createMenuButton("Trở về trang chính", this.doMainMenu, this.game.config.width / 2, 700);
-        this.buttonMainMenu.setInteractive();
+        this.createMenuButton("Chơi lại", this.doTryAgain, this.game.config.width / 2, 740);
+        this.buttonMainMenu = this.createMenuButton("Trở về trang chính", this.doMainMenu, this.game.config.width / 2, 855);
     },
 
     doTryAgain: function () {
-       // this.buttonTryAgain.disableInteractive();
-        //this.gameOverMusic.stop();
-        //this.buttonSound.play();
         this.cameras.main.fadeOut(500, 0, 0, 0);
         this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, (cam, effect) => {
             this.scene.start(this.currentScene);
@@ -40,9 +36,6 @@ var GameOverScene = new Phaser.Class({
     },
 
     doMainMenu: function () {
-        //this.buttonMainMenu.disableInteractive();
-        //this.gameOverMusic.stop();
-        //this.buttonSound.play();
         this.cameras.main.fadeOut(500, 0, 0, 0);
         this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, (cam, effect) => {
             this.scene.start('MenuScene');
@@ -52,11 +45,14 @@ var GameOverScene = new Phaser.Class({
     // Thêm hàm createMenuButton vào đối tượng GameOverScene
     createMenuButton: function (text, callback, x, y) {
         const button = this.add.text(x, y, text, {
-            fontSize: '50px',
-            fill: '#fff',
-            fontFamily: '"Nunito", sans-serif'
-        }).setOrigin(0.5).setInteractive();
+            fontSize: '58px',
+            fill: '#ffe066',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
+            fontStyle: 'bold'
+        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
 
+        button.on('pointerover', function () { button.setStyle({ fill: '#ffffff' }); });
+        button.on('pointerout', function () { button.setStyle({ fill: '#ffe066' }); });
         button.on('pointerup', callback, this);
 
         return button;

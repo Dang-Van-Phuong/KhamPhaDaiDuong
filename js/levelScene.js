@@ -16,59 +16,56 @@ var LeverScene = new Phaser.Class({
 
         this.bgParallax1 = this.add.tileSprite(1920 / 2, 1080 / 2, this.game.config.width, this.game.config.height , 'anhnen');
 
-        var backButton = this.add.image(400, this.game.config.height / 2 , 'backButton');
-        backButton.setDisplaySize(150, 150);
+        // Nút quay lại theo concept đại dương (góc trên trái)
+        var backBtnBg = this.add.graphics();
+        var drawBackBtn = function (hover) {
+            backBtnBg.clear();
+            backBtnBg.fillStyle(hover ? 0x00509d : 0x003366, 0.92);
+            backBtnBg.lineStyle(4, hover ? 0xffe066 : 0x4dabf7, 1);
+            backBtnBg.fillRoundedRect(50, 40, 270, 82, 18);
+            backBtnBg.strokeRoundedRect(50, 40, 270, 82, 18);
+        };
+        drawBackBtn(false);
 
-        backButton.setInteractive().on('pointerdown', function () {
-            console.log("Quay lại đã được nhấp!");
-            // Thêm logic khi nút "Quay lại" được nhấp
-            // Ví dụ: chuyển về MenuScene
+        var backText = this.add.text(185, 81, '← Quay lại', {
+            fontSize: '40px',
+            fill: '#ffe066',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
+            fontStyle: 'bold'
+        }).setOrigin(0.5);
+
+        var backHit = this.add.zone(185, 81, 270, 82).setInteractive({ useHandCursor: true });
+        backHit.on('pointerover', function () {
+            drawBackBtn(true);
+            backText.setStyle({ fill: '#ffffff' });
+        });
+        backHit.on('pointerout', function () {
+            drawBackBtn(false);
+            backText.setStyle({ fill: '#ffe066' });
+        });
+        backHit.on('pointerdown', function () {
             this.scene.start('MenuScene');
         }, this);
-        
-        var counts = QuestionManager.getLevelCounts();
 
-        var button1 = this.createHiddenMenuButton("Mức 1 (" + counts[1] + " thợ lặn)", this.game.config.width / 2, 260);
+        var button1 = this.createHiddenMenuButton("Mức 1", this.game.config.width / 2, 280);
         button1.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
             this.scene.start('HuongDanLevel1');
         }, this);
-        var button2 = this.createHiddenMenuButton("Mức 2 (" + counts[2] + " thợ lặn)", this.game.config.width / 2, 380);
+        var button2 = this.createHiddenMenuButton("Mức 2", this.game.config.width / 2, 410);
         button2.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
             this.scene.start('HuongDanLevel2');
         }, this);
-        var button3 = this.createHiddenMenuButton("Mức 3 (" + counts[3] + " thợ lặn)", this.game.config.width / 2, 500);
+        var button3 = this.createHiddenMenuButton("Mức 3", this.game.config.width / 2, 540);
         button3.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
             this.scene.start('HuongDanLevel3');
         }, this);
-        var button4 = this.createHiddenMenuButton("Mức 4 (" + counts[4] + " mục tiêu)", this.game.config.width / 2, 620);
+        var button4 = this.createHiddenMenuButton("Mức 4", this.game.config.width / 2, 670);
         button4.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
             this.scene.start('HuongDanLevel4');
         }, this);
-        var button5 = this.createHiddenMenuButton("Mức 5 (" + counts[5] + " thợ lặn)", this.game.config.width / 2, 740);
+        var button5 = this.createHiddenMenuButton("Mức 5", this.game.config.width / 2, 800);
         button5.setInteractive({ useHandCursor: true }).on('pointerdown', function () {
             this.scene.start('HuongDanLevel5');
-        }, this);
-
-        var configButton = this.add.text(this.game.config.width / 2, 900, "Cài đặt số thợ lặn & Nhập câu hỏi", {
-            fontSize: '46px',
-            fill: '#ffe066',
-            fontFamily: '"Nunito", sans-serif',
-            fontStyle: 'bold',
-            backgroundColor: '#003366',
-            padding: { x: 28, y: 14 }
-        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-
-        configButton.on('pointerdown', function () {
-            AuthUI.requireTeacher(() => {
-                QuestionBankUI.open('settings', () => {
-                    var c = QuestionManager.getLevelCounts();
-                    button1.setText("Mức 1 (" + c[1] + " thợ lặn)");
-                    button2.setText("Mức 2 (" + c[2] + " thợ lặn)");
-                    button3.setText("Mức 3 (" + c[3] + " thợ lặn)");
-                    button4.setText("Mức 4 (" + c[4] + " mục tiêu)");
-                    button5.setText("Mức 5 (" + c[5] + " thợ lặn)");
-                });
-            });
         }, this);
 
         button1.setVisible(true);
