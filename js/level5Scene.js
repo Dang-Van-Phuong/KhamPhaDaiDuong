@@ -105,13 +105,7 @@ var Level5Scene = new Phaser.Class({
 		});
         console.log('Đã vào lever5.scene');
         // nut thoat
-        var thoatButton = this.add.image(config.width - 30, 50, 'thoat').setOrigin(1, 0.5).setScale(0.085);
-        thoatButton.setInteractive();
-        thoatButton.on('pointerup', function () {
-            QuestionManager.forceCloseQuestionModal();
-            this.scene.start('MenuScene');
-
-        }, this);
+        var thoatButton = VisualFX.createExitButton(this, config.width - 52, 50, () => { QuestionManager.forceCloseQuestionModal(); this.scene.start('MenuScene'); });
 
         // tao tau ngam
         this.player = this.physics.add.sprite(1920 / 2 + 800, 1080 / 2 - 200, 'taungam').setCollideWorldBounds(true);

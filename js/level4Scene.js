@@ -58,13 +58,7 @@ var Level4Scene = new Phaser.Class({
         this.nguloi = Math.max(18, this.targetQuestions * 3);
         this.nguloiText = this.add.text(config.width -250, config.height - 84, this.nguloi, { fontSize: '52px', fill: '#f7e3b5', stroke: '#031224', strokeThickness: 6, fontFamily: '"Baloo 2", "Nunito", sans-serif', fontStyle: 'bold' }).setDepth(1);
          // nut thoat
-         var thoatButton = this.add.image(config.width - 30, 50, 'thoat').setOrigin(1, 0.5).setScale(0.085);
-         thoatButton.setInteractive();
-         thoatButton.on('pointerup', function () {
-             QuestionManager.forceCloseQuestionModal();
-             this.scene.start('MenuScene');
- 
-         }, this);
+         var thoatButton = VisualFX.createExitButton(this, config.width - 52, 50, () => { QuestionManager.forceCloseQuestionModal(); this.scene.start('MenuScene'); });
         // bien dem luot quai vat die (so cau hoi con lai)
         this.add.image(900, config.height - 50,'icon_die').setScale(1.4);
         this.die = this.targetQuestions;

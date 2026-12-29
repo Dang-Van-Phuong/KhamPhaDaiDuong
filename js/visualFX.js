@@ -505,12 +505,82 @@
         return g;
     }
 
+    /**
+     * Creates a 3D Deep-Sea Expedition chamfered metallic exit ('✕') button for the top-right HUD bar.
+     */
+    function createExitButton(scene, x, y, onClick) {
+        var size = 64;
+        var cut = 12;
+        var container = scene.add.container(x, y).setDepth(3);
+        var g = scene.add.graphics();
+
+        function pts(s, c, dy) {
+            var h = s / 2;
+            return [
+                { x: -h + c, y: -h + dy },
+                { x: h - c,  y: -h + dy },
+                { x: h,      y: -h + c + dy },
+                { x: h,      y: h - c + dy },
+                { x: h - c,  y: h + dy },
+                { x: -h + c, y: h + dy },
+                { x: -h,     y: h - c + dy },
+                { x: -h,     y: -h + c + dy }
+            ];
+        }
+
+        function draw(hover) {
+            g.clear();
+            // Drop shadow
+            g.fillStyle(0x010913, 0.72);
+            g.fillPoints(pts(size, cut, 5), true);
+            // Main plate
+            g.fillStyle(hover ? 0x8a1c1c : 0x0b2642, 0.96);
+            g.fillPoints(pts(size, cut, 0), true);
+            // Subtle top sheen
+            g.fillStyle(0xffffff, hover ? 0.14 : 0.08);
+            g.fillRect(-size / 2 + cut, -size / 2 + 3, size - cut * 2, size * 0.28);
+            // Metallic brass / red-glow rim
+            g.lineStyle(3, hover ? 0xff8787 : 0xd9a84e, 1);
+            g.strokePoints(pts(size, cut, 0), true);
+        }
+        draw(false);
+
+        var icon = scene.add.text(0, -1, '✕', {
+            fontSize: '36px',
+            fill: '#f7e3b5',
+            fontFamily: '"Baloo 2", "Nunito", sans-serif',
+            fontStyle: 'bold',
+            shadow: { offsetX: 0, offsetY: 2, color: '#010812', blur: 4, fill: true }
+        }).setOrigin(0.5);
+
+        container.add([g, icon]);
+        container.setSize(size, size);
+        container.setInteractive({ useHandCursor: true });
+
+        container.on('pointerover', function () {
+            draw(true);
+            icon.setStyle({ fill: '#ffffff' });
+            scene.tweens.add({ targets: container, scaleX: 1.08, scaleY: 1.08, duration: 100, ease: 'Sine.easeOut' });
+        });
+        container.on('pointerout', function () {
+            draw(false);
+            icon.setStyle({ fill: '#f7e3b5' });
+            scene.tweens.add({ targets: container, scaleX: 1, scaleY: 1, duration: 100, ease: 'Sine.easeOut' });
+        });
+        container.on('pointerup', function () {
+            if (typeof onClick === 'function') onClick();
+        });
+
+        return container;
+    }
+
     global.VisualFX = {
         addOceanAtmosphere: addOceanAtmosphere,
         addCockpitHudTrim: addCockpitHudTrim,
         attachSubmarineFX: attachSubmarineFX,
         spawnImpactFX: spawnImpactFX,
         create3DButton: create3DButton,
-        createExpeditionDialog: createExpeditionDialog
+        createExpeditionDialog: createExpeditionDialog,
+        createExitButton: createExitButton
     };
 })(window);
