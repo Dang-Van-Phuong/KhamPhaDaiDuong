@@ -6,69 +6,72 @@ var LoadGame = new Phaser.Class({
     },
 
     preload: function () {
-        // tai hinh len
         this.load.image('anhnen', 'assets/anhnen.png');
         this.load.image('dangtai', 'assets/dangtai.png');
         this.load.image('taixong', 'assets/taixong.png');
-        this.load.image('playicon', 'assets/playicon.png')
-        
     },
 
     create: function () {
-        console.log('Đã vào loadgame');
+        var cx = this.game.config.width / 2;
+        var cy = this.game.config.height / 2;
 
-        var image = this.add.image(0, 0, 'anhnen');
-        image.setDisplaySize(1920, 1080);
-        image.setOrigin(0, 0);
-        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 32 });
-    
-        // dat toa do giua man hinh
-        var dangtai = this.add.image(this.game.config.width / 2, this.game.config.height / 2, 'dangtai');
-        dangtai.setOrigin(0.5); // Đat goc o giua hinh
-        dangtai.setScale(2.2); // tang ti le gap 2.2 lan
+        this.bg = this.add.tileSprite(0, 0, 1920, 1080, 'anhnen').setOrigin(0, 0);
+        this.oceanFX = VisualFX.addOceanAtmosphere(this, { bubbleCount: 30 });
 
-        var taixong = this.add.image(this.game.config.width / 2, this.game.config.height / 2, 'taixong');
-        taixong.setOrigin(0.5);
-        taixong.setScale(2.2);
-        taixong.alpha = 0; // 
+        var dangtai = this.add.image(cx, cy, 'dangtai').setOrigin(0.5).setScale(2.2).setDepth(2);
+        var taixong = this.add.image(cx, cy, 'taixong').setOrigin(0.5).setScale(2.2).setDepth(2);
+        taixong.alpha = 0;
 
-        // tao tween animation thay doi anh tai xong tu 0 -> 100%
         this.tweens.add({
             targets: taixong,
             alpha: 1,
-            duration: 1000, // Thời gian hiển thị 1 giây (1000 ms)
-            delay: 1000, // Chờ 1 giây sau khi hiển thị 'dangtai'
+            duration: 900,
+            delay: 800,
             ease: 'Linear',
             onComplete: function () {
-                // Ẩn hình dangtai và taixong
                 dangtai.setVisible(false);
                 taixong.setVisible(false);
-                
-                // Tạo một hình ảnh với hình ảnh playicon
-                var playIconImage = this.add.image(this.game.config.width / 2, this.game.config.height / 2, 'playicon');
-                playIconImage.setOrigin(0.5);
-                playIconImage.setScale(0.5);
-        
-                // Tạo một dòng chữ
-                var text = this.add.text(this.game.config.width / 2 + 10, this.game.config.height / 2 + 180, 'Bấm vào chơi!', {
-                    fontSize: '80px',
-                    fill: '#ff0',// Màu chữ
-                    fontFamily: '"Baloo 2", "Nunito", sans-serif'
 
-                });
-                text.setOrigin(0.5);
-                // Tạo một tween để thay đổi tỷ lệ kích thước của dòng chữ
+                // Tiêu đề Khám Phá Đại Dương nổi 3D phía trên nút vào chơi
+                this.add.text(cx, cy - 150, 'KHÁM PHÁ ĐẠI DƯƠNG', {
+                    fontSize: '96px',
+                    fill: '#f7e3b5',
+                    stroke: '#031224',
+                    strokeThickness: 10,
+                    fontFamily: '"Baloo 2", "Nunito", sans-serif',
+                    fontStyle: 'bold',
+                    shadow: { offsetX: 0, offsetY: 8, color: '#010812', blur: 16, fill: true }
+                }).setOrigin(0.5).setDepth(2);
+
+                // Vòng hào quang sonar nhịp nhàng sau nút
+                var pulseRing = this.add.circle(cx, cy + 35, 110, 0xd9a84e, 0.08).setDepth(1);
+                pulseRing.setStrokeStyle(3, 0xd9a84e, 0.45);
                 this.tweens.add({
-                    targets: text,
-                    scaleX: 1.1, // Phóng to 10%
-                    scaleY: 1.1, // Phóng to 10%
-                    duration: 1000, // Thời gian hoàn thành tween trong 1 giây
-                    yoyo: true, // Lặp lại hiệu ứng
-                    repeat: -1 // Lặp vô hạn
+                    targets: pulseRing,
+                    scaleX: 2.6,
+                    scaleY: 1.35,
+                    alpha: 0,
+                    duration: 1800,
+                    repeat: -1,
+                    ease: 'Cubic.easeOut'
                 });
-                // Thêm sự kiện nhấp vào hình ảnh playicon
-                playIconImage.setInteractive({ useHandCursor: true });
-                playIconImage.on('pointerdown', function () {
+
+                // Nút 3D thám hiểm đồng bộ concept (bấm vào bất kỳ đâu trên nút để vào Menu)
+                var playBtn = VisualFX.create3DButton(this, cx, cy + 35, 480, 114, '▶   BẤM VÀO CHƠI', {
+                    fontSize: '46px',
+                    primary: true
+                });
+
+                this.tweens.add({
+                    targets: playBtn,
+                    y: cy + 43,
+                    duration: 1400,
+                    yoyo: true,
+                    repeat: -1,
+                    ease: 'Sine.easeInOut'
+                });
+
+                playBtn.on('pointerup', function () {
                     if (window.enterGameFullscreen) window.enterGameFullscreen();
                     this.scene.start('MenuScene');
                 }, this);
@@ -78,10 +81,11 @@ var LoadGame = new Phaser.Class({
     },
 
     update: function () {
+        if (this.bg) {
+            this.bg.tilePositionX -= 2;
+        }
         if (this.oceanFX) {
             this.oceanFX.update(false);
         }
     }
 });
-
-

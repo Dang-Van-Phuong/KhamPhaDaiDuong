@@ -804,9 +804,6 @@
                 var allBtns = optsEl.querySelectorAll('button');
                 allBtns.forEach(function (b) {
                     b.disabled = true;
-                    if (b.dataset.letter === question.answer) {
-                        b.classList.add('is-correct');
-                    }
                 });
 
                 if (isCorrect) {
@@ -815,7 +812,7 @@
                     fbEl.className = 'tholan-quiz-feedback is-correct';
                 } else {
                     btnEl.classList.add('is-wrong');
-                    fbEl.textContent = 'Chưa đúng! Đáp án đúng là ' + question.answer + '.';
+                    fbEl.textContent = 'Chưa đúng!';
                     fbEl.className = 'tholan-quiz-feedback is-wrong';
                 }
 
@@ -823,7 +820,7 @@
                     overlay.style.display = 'none';
                     activeModalResolve = null;
                     resolve(isCorrect);
-                }, isCorrect ? 850 : 1350);
+                }, isCorrect ? 850 : 1000);
             }
 
             letters.forEach(function (letter, idx) {
