@@ -66,8 +66,9 @@ var LoadGame = new Phaser.Class({
                     repeat: -1 // Lặp vô hạn
                 });
                 // Thêm sự kiện nhấp vào hình ảnh playicon
-                playIconImage.setInteractive();
+                playIconImage.setInteractive({ useHandCursor: true });
                 playIconImage.on('pointerdown', function () {
+                    if (window.enterGameFullscreen) window.enterGameFullscreen();
                     this.scene.start('MenuScene');
                 }, this);
             },
