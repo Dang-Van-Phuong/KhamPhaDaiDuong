@@ -93,14 +93,14 @@
 
         /* ---- In-Game Quiz Modal ---- */
         .tholan-quiz-card {
-            width: min(860px, 95vw);
-            max-height: 90vh;
+            width: min(1240px, 94vw);
+            max-height: 92vh;
             overflow-y: auto;
             background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%);
-            border: 5px solid #004e89;
-            border-radius: 18px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-            padding: 26px 30px;
+            border: 6px solid #004e89;
+            border-radius: 24px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            padding: 36px 44px;
             color: #0b2545;
             box-sizing: border-box;
         }
@@ -109,42 +109,45 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 18px;
+            gap: 14px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
         }
 
         .tholan-quiz-badge {
             background: #004e89;
             color: #ffe066;
-            font-weight: 700;
-            font-size: 16px;
-            padding: 6px 14px;
+            font-weight: 800;
+            font-size: clamp(18px, 1.8vw, 24px);
+            padding: 8px 20px;
             border-radius: 999px;
         }
 
         .tholan-quiz-hint {
-            font-size: 14px;
+            font-size: clamp(16px, 1.5vw, 20px);
             color: #3a6085;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .tholan-quiz-question {
-            font-size: clamp(20px, 2.4vw, 28px);
-            font-weight: 700;
-            line-height: 1.4;
+            font-size: clamp(28px, 3.2vw, 42px);
+            font-weight: 800;
+            line-height: 1.35;
             color: #08203e;
-            margin-bottom: 22px;
+            margin-bottom: 30px;
             text-align: center;
         }
 
         .tholan-quiz-options {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
+            gap: 20px;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 720px) {
+            .tholan-quiz-card {
+                padding: 24px 20px;
+            }
             .tholan-quiz-options {
                 grid-template-columns: 1fr;
             }
@@ -153,14 +156,15 @@
         .tholan-quiz-option {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 16px;
             text-align: left;
             background: #003566;
             color: #ffffff;
-            border: 2px solid #004e89;
-            border-radius: 12px;
-            padding: 14px 16px;
-            font-size: 17px;
+            border: 3px solid #004e89;
+            border-radius: 16px;
+            padding: 20px 24px;
+            font-size: clamp(20px, 2vw, 27px);
+            font-weight: 700;
             line-height: 1.35;
             cursor: pointer;
             transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
@@ -186,23 +190,23 @@
         }
 
         .tholan-opt-letter {
-            flex: 0 0 34px;
-            height: 34px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.18);
+            flex: 0 0 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 16px;
+            font-size: clamp(20px, 2vw, 26px);
         }
 
         .tholan-quiz-feedback {
-            margin-top: 18px;
-            min-height: 26px;
+            margin-top: 24px;
+            min-height: 34px;
             text-align: center;
-            font-size: 18px;
-            font-weight: 700;
+            font-size: clamp(20px, 2vw, 26px);
+            font-weight: 800;
         }
 
         .tholan-quiz-feedback.is-correct { color: #1b8a4b; }
