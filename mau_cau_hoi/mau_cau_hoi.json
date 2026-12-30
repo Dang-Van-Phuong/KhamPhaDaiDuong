@@ -1,6 +1,7 @@
 [
   {
     "level": 1,
+    "difficulty": "Nhận biết",
     "question": "Hệ điều hành nào được phát triển từ mã nguồn mở và ra mắt lần đầu năm 1991?",
     "options": [
       "Windows",
@@ -12,6 +13,7 @@
   },
   {
     "level": 1,
+    "difficulty": "Thông hiểu",
     "question": "Chức năng chính của hệ điều hành là gì?",
     "options": [
       "Quản lý các thiết bị của hệ thống",
@@ -23,6 +25,7 @@
   },
   {
     "level": 2,
+    "difficulty": "Nhận biết",
     "question": "RAM là viết tắt của cụm từ nào sau đây?",
     "options": [
       "Read Access Memory",
@@ -34,24 +37,26 @@
   },
   {
     "level": 0,
-    "question": "Thiết bị nào sau đây là thiết bị ra (Output device)?",
+    "difficulty": "Thông hiểu",
+    "question": "Phần mềm nguồn mở có đặc điểm nổi bật nào sau đây?",
     "options": [
-      "Bàn phím",
-      "Chuột máy tính",
-      "Màn hình",
-      "Máy quét (Scanner)"
+      "Luôn phải trả phí bản quyền cao",
+      "Không được phép chỉnh sửa mã nguồn",
+      "Công khai mã nguồn, cho phép xem, sửa đổi và phân phối lại",
+      "Chỉ chạy trên Windows"
     ],
     "answer": "C"
   },
   {
     "level": 0,
-    "question": "Giao thức nào thường dùng để truyền tải trang web an toàn trên Internet?",
+    "difficulty": "Vận dụng",
+    "question": "Khi cần soạn báo cáo có bảng biểu và trình chiếu trước lớp, cặp phần mềm nào phù hợp nhất?",
     "options": [
-      "FTP",
-      "SMTP",
-      "HTTPS",
-      "POP3"
+      "Word và PowerPoint",
+      "Paint và Calculator",
+      "Notepad và WinRAR",
+      "Unikey và Chrome"
     ],
-    "answer": "C"
+    "answer": "A"
   }
 ]

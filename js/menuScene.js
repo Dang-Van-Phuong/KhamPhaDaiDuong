@@ -70,10 +70,15 @@ var MenuScene = new Phaser.Class({
             if (!authButton || !authButton.active) return;
             var teacher = AuthManager.getCurrentTeacher();
             if (teacher) {
-                authButton.setText('GV: ' + teacher.displayName + '  |  Đăng xuất');
-                authButton.setStyle({ backgroundColor: '#134e32', fill: '#ffffff' });
+                if (teacher.role === 'admin') {
+                    authButton.setText('Admin  |  Đăng xuất');
+                    authButton.setStyle({ backgroundColor: '#7c2d12', fill: '#ffdf8e' });
+                } else {
+                    authButton.setText('GV: ' + teacher.displayName + '  |  Đăng xuất');
+                    authButton.setStyle({ backgroundColor: '#134e32', fill: '#ffffff' });
+                }
             } else {
-                authButton.setText('Đăng nhập Giáo viên');
+                authButton.setText('Đăng nhập GV / Admin');
                 authButton.setStyle({ backgroundColor: '#071d33', fill: '#f2c96b' });
             }
         };
@@ -88,6 +93,9 @@ var MenuScene = new Phaser.Class({
                     mode: 'login',
                     onSuccess: function () {
                         refreshStatus();
+                        if (AuthManager.isAdminLoggedIn()) {
+                            QuestionBankUI.open('admin', refreshStatus);
+                        }
                     }
                 });
             }
@@ -102,7 +110,7 @@ var MenuScene = new Phaser.Class({
         quetionsButton.on('pointerup', function () {
             AuthUI.requireTeacher(function () {
                 refreshStatus();
-                QuestionBankUI.open('settings', refreshStatus);
+                QuestionBankUI.open(AuthManager.isAdminLoggedIn() ? 'admin' : 'settings', refreshStatus);
             });
         }, this);
         guideButton.on('pointerup', function () {

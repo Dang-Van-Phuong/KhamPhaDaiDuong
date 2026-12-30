@@ -1,6 +1,6 @@
-﻿Câu hỏi,A,B,C,D,Đáp án đúng,Màn
-"Hệ điều hành nào được phát triển từ mã nguồn mở và ra mắt lần đầu năm 1991?","Windows","Linux","macOS","Android","B","1"
-"Chức năng chính của hệ điều hành là gì?","Quản lý các thiết bị của hệ thống","Soạn thảo văn bản và duyệt web","Tạo giao diện trung gian giữa phần mềm và phần cứng","Viết chương trình bằng ngôn ngữ Python","C","1"
-"RAM là viết tắt của cụm từ nào sau đây?","Read Access Memory","Random Access Memory","Run Application Memory","Rapid Action Module","B","2"
-"Thiết bị nào sau đây là thiết bị ra (Output device)?","Bàn phím","Chuột máy tính","Màn hình","Máy quét (Scanner)","C","0"
-"Giao thức nào thường dùng để truyền tải trang web an toàn trên Internet?","FTP","SMTP","HTTPS","POP3","C","0"
+﻿Câu hỏi,A,B,C,D,Đáp án đúng,Mức độ,Màn
+"Hệ điều hành nào được phát triển từ mã nguồn mở và ra mắt lần đầu năm 1991?","Windows","Linux","macOS","Android","B","Nhận biết","1"
+"Chức năng chính của hệ điều hành là gì?","Quản lý các thiết bị của hệ thống","Soạn thảo văn bản và duyệt web","Tạo giao diện trung gian giữa phần mềm và phần cứng","Viết chương trình bằng ngôn ngữ Python","C","Thông hiểu","1"
+"RAM là viết tắt của cụm từ nào sau đây?","Read Access Memory","Random Access Memory","Run Application Memory","Rapid Action Module","B","Nhận biết","2"
+"Phần mềm nguồn mở có đặc điểm nổi bật nào sau đây?","Luôn phải trả phí bản quyền cao","Không được phép chỉnh sửa mã nguồn","Công khai mã nguồn, cho phép xem, sửa đổi và phân phối lại","Chỉ chạy trên Windows","C","Thông hiểu","0"
+"Khi cần soạn báo cáo có bảng biểu và trình chiếu trước lớp, cặp phần mềm nào phù hợp nhất?","Word và PowerPoint","Paint và Calculator","Notepad và WinRAR","Unikey và Chrome","A","Vận dụng","0"
