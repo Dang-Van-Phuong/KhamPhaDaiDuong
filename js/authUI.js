@@ -73,8 +73,8 @@
         document.body.appendChild(overlayEl);
 
         overlayEl.querySelector('#tholan-auth-close').addEventListener('click', cancel);
-        overlayEl.addEventListener('click', function (e) {
-            if (e.target === overlayEl) cancel();
+        ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (evName) {
+            overlayEl.addEventListener(evName, function (e) { e.stopPropagation(); });
         });
 
         overlayEl.querySelectorAll('[data-auth-tab]').forEach(function (btn) {
@@ -163,6 +163,7 @@
 
     function finishSuccess(teacher) {
         overlayEl.style.display = 'none';
+        if (global.syncGameModalLock) global.syncGameModalLock();
         var cb = onSuccessCallback;
         onSuccessCallback = null;
         onCancelCallback = null;
@@ -171,6 +172,7 @@
 
     function cancel() {
         if (overlayEl) overlayEl.style.display = 'none';
+        if (global.syncGameModalLock) global.syncGameModalLock();
         var cb = onCancelCallback;
         onSuccessCallback = null;
         onCancelCallback = null;
@@ -188,6 +190,7 @@
         renderExistingTeachers();
         switchMode(options.mode || 'login');
         overlayEl.style.display = 'flex';
+        if (global.syncGameModalLock) global.syncGameModalLock();
 
         var focusEl = activeMode === 'login'
             ? document.getElementById('tholan-login-user')

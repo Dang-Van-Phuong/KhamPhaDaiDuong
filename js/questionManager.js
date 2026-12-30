@@ -790,6 +790,7 @@
         optsEl.innerHTML = '';
 
         overlay.style.display = 'flex';
+        if (global.syncGameModalLock) global.syncGameModalLock();
 
         return new Promise(function (resolve) {
             activeModalResolve = resolve;
@@ -818,6 +819,7 @@
 
                 setTimeout(function () {
                     overlay.style.display = 'none';
+                    if (global.syncGameModalLock) global.syncGameModalLock();
                     activeModalResolve = null;
                     resolve(isCorrect);
                 }, isCorrect ? 850 : 1000);
@@ -843,6 +845,7 @@
     function forceCloseQuestionModal() {
         var overlay = document.getElementById('tholan-quiz-overlay');
         if (overlay) overlay.style.display = 'none';
+        if (global.syncGameModalLock) global.syncGameModalLock();
         if (activeModalResolve) {
             var fn = activeModalResolve;
             activeModalResolve = null;

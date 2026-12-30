@@ -61,8 +61,8 @@
 
         overlayEl.querySelector('#tholan-bank-close').addEventListener('click', close);
         overlayEl.querySelector('#tholan-bank-done').addEventListener('click', close);
-        overlayEl.addEventListener('click', function (e) {
-            if (e.target === overlayEl) close();
+        ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (evName) {
+            overlayEl.addEventListener(evName, function (e) { e.stopPropagation(); });
         });
 
         overlayEl.querySelector('#tholan-share-link-btn').addEventListener('click', function () {
@@ -509,11 +509,13 @@
         if (shareBox) shareBox.style.display = 'none';
         updateBadge();
         overlayEl.style.display = 'flex';
+        if (global.syncGameModalLock) global.syncGameModalLock();
         switchTab(initialTab || 'settings');
     }
 
     function close() {
         if (overlayEl) overlayEl.style.display = 'none';
+        if (global.syncGameModalLock) global.syncGameModalLock();
         if (onCloseCallback) {
             var cb = onCloseCallback;
             onCloseCallback = null;

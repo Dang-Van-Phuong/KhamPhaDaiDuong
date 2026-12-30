@@ -129,6 +129,10 @@ var GuideScene = new Phaser.Class({
         ].join('');
 
         document.body.appendChild(overlay);
+        ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (evName) {
+            overlay.addEventListener(evName, function (e) { e.stopPropagation(); });
+        });
+        if (window.syncGameModalLock) window.syncGameModalLock();
 
         overlay.querySelector('#tholan-guide-back').addEventListener('click', function () {
             self.hideGuideOverlay();
@@ -152,6 +156,7 @@ var GuideScene = new Phaser.Class({
         if (existing && existing.parentNode) {
             existing.parentNode.removeChild(existing);
         }
+        if (window.syncGameModalLock) window.syncGameModalLock();
     },
 
     update: function () {

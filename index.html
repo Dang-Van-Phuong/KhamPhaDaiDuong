@@ -11,31 +11,31 @@
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-    <script src="js/visualFX.js?v=19"></script>
-    <script src="js/authManager.js?v=19"></script>
-    <script src="js/questionManager.js?v=19"></script>
-    <script src="js/authUI.js?v=19"></script>
-    <script src="js/questionBankUI.js?v=19"></script>
+    <script src="js/visualFX.js?v=20"></script>
+    <script src="js/authManager.js?v=20"></script>
+    <script src="js/questionManager.js?v=20"></script>
+    <script src="js/authUI.js?v=20"></script>
+    <script src="js/questionBankUI.js?v=20"></script>
 
-    <script src="js/menuScene.js?v=19"></script>
-    <script src="js/loadgame.js?v=19"></script>
-    <script src="js/levelScene.js?v=19"></script>
-    <script src="js/guideScene.js?v=19"></script>
-    <script src="js/VictoryScene.js?v=19"></script>
-    <script src="js/Gameoverscene.js?v=19"></script>
-    <script src="js/Dangnhapscene.js?v=19"></script>
+    <script src="js/menuScene.js?v=20"></script>
+    <script src="js/loadgame.js?v=20"></script>
+    <script src="js/levelScene.js?v=20"></script>
+    <script src="js/guideScene.js?v=20"></script>
+    <script src="js/VictoryScene.js?v=20"></script>
+    <script src="js/Gameoverscene.js?v=20"></script>
+    <script src="js/Dangnhapscene.js?v=20"></script>
 
-    <script src="js/HuongDanLevel1.js?v=19"></script>
-    <script src="js/HuongDanLevel2.js?v=19"></script>
-    <script src="js/HuongDanLevel3.js?v=19"></script>
-    <script src="js/HuongDanLevel4.js?v=19"></script>
-    <script src="js/HuongDanLevel5.js?v=19"></script>
+    <script src="js/HuongDanLevel1.js?v=20"></script>
+    <script src="js/HuongDanLevel2.js?v=20"></script>
+    <script src="js/HuongDanLevel3.js?v=20"></script>
+    <script src="js/HuongDanLevel4.js?v=20"></script>
+    <script src="js/HuongDanLevel5.js?v=20"></script>
 
-    <script src="js/level1Scene.js?v=19"></script>
-    <script src="js/level2Scene.js?v=19"></script>
-    <script src="js/level3Scene.js?v=19"></script>
-    <script src="js/level4Scene.js?v=19"></script>
-    <script src="js/level5Scene.js?v=19"></script>
+    <script src="js/level1Scene.js?v=20"></script>
+    <script src="js/level2Scene.js?v=20"></script>
+    <script src="js/level3Scene.js?v=20"></script>
+    <script src="js/level4Scene.js?v=20"></script>
+    <script src="js/level5Scene.js?v=20"></script>
 
     <style>
         html, body {
@@ -1103,10 +1103,49 @@
             syncFsButton();
         })();
 
+        // Khóa hoàn toàn tương tác với canvas game khi có bất kỳ hộp thoại HTML nào đang mở
+        var modalUnlockTimer = null;
+        window.syncGameModalLock = function () {
+            var backdrops = document.querySelectorAll('.tholan-modal-backdrop');
+            var hasOpen = false;
+            for (var i = 0; i < backdrops.length; i++) {
+                var st = window.getComputedStyle(backdrops[i]);
+                if (st.display !== 'none' && st.visibility !== 'hidden') {
+                    hasOpen = true;
+                    break;
+                }
+            }
+            if (modalUnlockTimer) {
+                clearTimeout(modalUnlockTimer);
+                modalUnlockTimer = null;
+            }
+            if (hasOpen) {
+                if (game && game.input) game.input.enabled = false;
+                if (game && game.canvas) game.canvas.style.pointerEvents = 'none';
+            } else {
+                // Trễ nhẹ 120ms sau khi đóng hộp thoại để tránh sự kiện pointerup lọt xuống nút game phía dưới
+                modalUnlockTimer = setTimeout(function () {
+                    var stillOpen = false;
+                    var bds = document.querySelectorAll('.tholan-modal-backdrop');
+                    for (var j = 0; j < bds.length; j++) {
+                        if (window.getComputedStyle(bds[j]).display !== 'none') {
+                            stillOpen = true;
+                            break;
+                        }
+                    }
+                    if (!stillOpen) {
+                        if (game && game.input) game.input.enabled = true;
+                        if (game && game.canvas) game.canvas.style.pointerEvents = 'auto';
+                    }
+                }, 120);
+            }
+        };
+
         var game = null;
         function startPhaserGame() {
             if (game) return;
             game = new Phaser.Game(config);
+            setTimeout(window.syncGameModalLock, 100);
         }
 
         if (document.fonts && document.fonts.load) {
